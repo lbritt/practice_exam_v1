@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDAEB Level II Dental Assistant Practice Exam (30-Question Blueprint)</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Print styles for clean results & review export */
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-break-inside { break-inside: avoid; page-break-inside: avoid; }
+    }
+    /* Smooth subtle scrollbar for navigator */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-brand-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+          <!-- Dental / Medical Cross Icon -->
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-3-3v6m-7 4h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div class="truncate">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">NDAEB Level II Practice Exam</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Canadian Dental Assisting Certification • 30-Question Blueprint</p>
+        </div>
+      </div>
+
+      <!-- Header Right Controls (visible during exam) -->
+      <div id="header-exam-controls" class="hidden items-center gap-2 sm:gap-4">
+        <span id="header-mode-badge" class="hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+          Practice Mode
+        </span>
+        <!-- Timer Display (Exam Simulation Mode) -->
+        <div id="header-timer" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 font-mono text-sm font-bold text-slate-800">
+          <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="timer-display">36:00</span>
+        </div>
+        <!-- Mobile Navigator Toggle -->
+        <button id="btn-toggle-nav-mobile" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 text-xs font-semibold hover:bg-slate-50">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          Grid
+        </button>
+        <button id="btn-header-submit" type="button" class="inline-flex items-center px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          Submit Exam
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: START SCREEN ==================== -->
+    <section id="view-start" class="max-w-4xl mx-auto">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <!-- Hero Banner -->
+        <div class="bg-gradient-to-r from-brand-800 via-brand-700 to-teal-600 px-6 sm:px-10 py-8 sm:py-10 text-white">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-brand-50 text-xs font-semibold mb-4 backdrop-blur-sm">
+            <span>Canadian National Standard</span>
+            <span>•</span>
+            <span>FDI Tooth Notation</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">
+            NDAEB Level II Dental Assistant Practice Exam
+          </h2>
+          <p class="text-brand-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+            A realistic 30-question clinical certification exam modeled on the National Dental Assisting Examining Board (NDAEB) Written Examination blueprint, featuring all 7 official domains and 3 multi-item clinical vignettes.
+          </p>
+        </div>
+
+        <!-- Exam Overview Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 border-b border-slate-200 bg-slate-50/70">
+          <div class="p-4 sm:p-5 text-center">
+            <div class="text-2xl font-extrabold text-slate-900">30</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Multiple-Choice Items</div>
+          </div>
+          <div class="p-4 sm:p-5 text-center">
+            <div class="text-2xl font-extrabold text-slate-900">7</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Official NDAEB Domains</div>
+          </div>
+          <div class="p-4 sm:p-5 text-center">
+            <div class="text-2xl font-extrabold text-slate-900">3</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Multi-Item Case Vignettes</div>
+          </div>
+          <div class="p-4 sm:p-5 text-center">
+            <div class="text-2xl font-extrabold text-slate-900">36 min</div>
+            <div class="text-xs font-medium text-slate-500 mt-0.5">Exam Mode Pacing</div>
+          </div>
+        </div>
+
+        <!-- Domain Distribution Pills -->
+        <div class="px-6 sm:px-10 py-6 border-b border-slate-200">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Blueprint Domain Coverage</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Ethical &amp; Legal Practice (2)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Dental Sciences (3)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Clinical Support Procedures (4)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Patient Records (3)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-brand-50 text-brand-800 border border-brand-200 text-xs font-semibold">Patient Care Procedures (12)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Practice Management (2)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">Preventive Procedures (4)</span>
+          </div>
+        </div>
+
+        <!-- Mode Selection Cards -->
+        <div class="p-6 sm:p-10">
+          <h3 class="text-base font-bold text-slate-900 mb-4">Choose Your Testing Mode</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+            <!-- Practice Mode Card -->
+            <div class="border-2 border-slate-200 hover:border-brand-500 rounded-xl p-5 sm:p-6 transition flex flex-col justify-between bg-white group">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-brand-50 text-brand-700">
+                    Study &amp; Learn
+                  </span>
+                  <svg class="w-6 h-6 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                  </svg>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Practice Mode</h4>
+                <ul class="space-y-2 text-sm text-slate-600 mb-6">
+                  <li class="flex items-start gap-2">
+                    <span class="text-brand-600 font-bold">✓</span>
+                    <span>Instant feedback immediately after selecting an answer</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-brand-600 font-bold">✓</span>
+                    <span>Optional <strong>Show Hint</strong> button for clinical guidance</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-brand-600 font-bold">✓</span>
+                    <span>Detailed option-by-option rationales for every question</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-brand-600 font-bold">✓</span>
+                    <span>Untimed so you can study at your own pace</span>
+                  </li>
+                </ul>
+              </div>
+              <button id="btn-start-practice" type="button" class="w-full py-3 px-4 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                Start Practice Mode
+              </button>
+            </div>
+
+            <!-- Exam Simulation Mode Card -->
+            <div class="border-2 border-slate-200 hover:border-slate-700 rounded-xl p-5 sm:p-6 transition flex flex-col justify-between bg-white group">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 text-slate-700">
+                    Realistic Certification
+                  </span>
+                  <svg class="w-6 h-6 text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h4 class="text-lg font-bold text-slate-900 mb-2">Exam Simulation Mode</h4>
+                <ul class="space-y-2 text-sm text-slate-600 mb-6">
+                  <li class="flex items-start gap-2">
+                    <span class="text-slate-700 font-bold">✓</span>
+                    <span><strong>36-minute countdown timer</strong> (matches 200-Q / 4-hr NDAEB pace)</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-slate-700 font-bold">✓</span>
+                    <span>Flag questions for review and jump freely across the grid</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-slate-700 font-bold">✓</span>
+                    <span>No hints or instant answers until final submission</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="text-slate-700 font-bold">✓</span>
+                    <span>Full domain breakdown &amp; rationales unlocked at the end</span>
+                  </li>
+                </ul>
+              </div>
+              <button id="btn-start-exam" type="button" class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition cursor-pointer">
+                Start Exam Simulation
+              </button>
+            </div>
+          </div>
+
+          <p class="text-xs text-slate-500 mt-5 text-center">
+            Keyboard shortcuts supported during the exam: <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-mono">A–D</kbd> or <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-mono">1–4</kbd> to select an option, <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-mono">←</kbd> / <kbd class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 rounded text-slate-700 font-mono">→</kbd> to navigate.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: EXAM INTERFACE ==================== -->
+    <section id="view-exam" class="hidden">
+      <!-- Top Progress Bar -->
+      <div class="mb-5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-1.5">
+          <span id="progress-text">Question 1 of 30</span>
+          <span id="answered-count-text">0 / 30 Answered</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="h-full bg-brand-600 transition-all duration-300 rounded-full" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Main Question Column -->
+        <div class="lg:col-span-8 xl:col-span-9 space-y-4">
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+            <!-- Question Meta Header -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-4 border-b border-slate-100">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-number-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">
+                  Q1
+                </span>
+                <span id="q-domain-badge" class="inline-flex items-center px-2.5 py-1 rounded-lg bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold">
+                  Domain
+                </span>
+              </div>
+              <button id="btn-flag-question" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 text-xs font-semibold transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9" />
+                </svg>
+                <span id="flag-btn-label">Flag for Review</span>
+              </button>
+            </div>
+
+            <!-- Case Vignette Banner (shown only for linked case questions) -->
+            <div id="case-banner" class="hidden mb-5 p-4 rounded-xl bg-teal-50/80 border border-teal-200 text-teal-950">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-teal-700 text-white" id="case-badge-label">Case Vignette</span>
+                <span class="text-xs font-semibold text-teal-800" id="case-title-label">Linked Clinical Scenario</span>
+              </div>
+              <p class="text-xs sm:text-sm text-teal-900 leading-relaxed" id="case-summary-text"></p>
+            </div>
+
+            <!-- Question Stem -->
+            <h2 id="q-stem" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+              Question text loads here...
+            </h2>
+
+            <!-- Options Container -->
+            <div id="options-container" class="space-y-3">
+              <!-- Dynamically rendered options -->
+            </div>
+
+            <!-- Practice Mode: Hint Control & Box -->
+            <div id="hint-section" class="hidden mt-5 pt-4 border-t border-slate-100">
+              <button id="btn-show-hint" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-700 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-lg transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                Show Clinical Hint
+              </button>
+              <div id="hint-box" class="hidden mt-3 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-sm leading-relaxed">
+                <span class="font-bold text-amber-800">Hint: </span>
+                <span id="hint-text"></span>
+              </div>
+            </div>
+
+            <!-- Practice Mode: Instant Rationales Box -->
+            <div id="practice-rationale-box" class="hidden mt-6 pt-5 border-t border-slate-200">
+              <div id="practice-feedback-banner" class="p-3.5 rounded-xl mb-4 text-sm font-semibold flex items-center gap-2">
+                <!-- Correct / Incorrect banner -->
+              </div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">Option-by-Option Clinical Rationales</h3>
+              <div id="practice-rationales-list" class="space-y-2.5 text-sm">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Navigation Controls -->
+          <div class="flex items-center justify-between gap-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-4">
+            <button id="btn-prev" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm disabled:opacity-40 disabled:cursor-not-allowed transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+              Previous
+            </button>
+
+            <div class="text-xs text-slate-500 hidden sm:block">
+              Use <span class="font-mono font-semibold text-slate-700">←</span> / <span class="font-mono font-semibold text-slate-700">→</span> keys to navigate
+            </div>
+
+            <button id="btn-next" type="button" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-sm transition">
+              <span id="btn-next-label">Next Question</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sidebar Question Navigator -->
+        <aside id="nav-sidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-20">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Question Navigator</h3>
+            <span id="nav-flagged-count" class="text-xs font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200">0 Flagged</span>
+          </div>
+
+          <!-- 30-Question Grid -->
+          <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 mb-4">
+            <!-- Dynamically generated 1..30 buttons -->
+          </div>
+
+          <!-- Legend -->
+          <div class="pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs text-slate-600">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unanswered
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-brand-600 inline-block"></span> Answered
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-amber-100 border-2 border-amber-400 inline-block"></span> Flagged
+            </div>
+            <div id="legend-practice-only" class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> / <span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Graded
+            </div>
+          </div>
+
+          <button id="btn-sidebar-submit" type="button" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
+            Finish &amp; Score Exam
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: RESULTS & REVIEW DASHBOARD ==================== -->
+    <section id="view-results" class="hidden max-w-5xl mx-auto space-y-6">
+      <!-- Score Summary Card -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border-b border-slate-200">
+          <div>
+            <div class="flex items-center gap-2 mb-2">
+              <span id="result-pass-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                Pass Benchmark
+              </span>
+              <span id="result-mode-label" class="text-xs font-medium text-slate-500"></span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Exam Results &amp; Clinical Review</h2>
+            <p class="text-sm text-slate-600 mt-1">Reference pass benchmark: <strong>70% (21/30)</strong>. Review your domain strengths and option-by-option rationales below.</p>
+          </div>
+
+          <div class="flex items-center gap-3 no-print shrink-0">
+            <button id="btn-print-results" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+              </svg>
+              Print / Save PDF
+            </button>
+            <button id="btn-retake-exam" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+              Retake Exam
+            </button>
+          </div>
+        </div>
+
+        <!-- Key Metrics Row -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 bg-slate-50/60">
+          <div class="p-5 text-center">
+            <div id="metric-score" class="text-3xl font-extrabold text-slate-900">0 / 30</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">Raw Score</div>
+          </div>
+          <div class="p-5 text-center">
+            <div id="metric-percent" class="text-3xl font-extrabold text-brand-700">0%</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">Percentage</div>
+          </div>
+          <div class="p-5 text-center">
+            <div id="metric-time" class="text-3xl font-extrabold text-slate-900">00:00</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">Time Taken</div>
+          </div>
+          <div class="p-5 text-center">
+            <div id="metric-flagged" class="text-3xl font-extrabold text-amber-600">0</div>
+            <div class="text-xs font-medium text-slate-500 mt-1">Flagged Items</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Domain-by-Domain Performance Breakdown -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 print-break-inside">
+        <h3 class="text-base font-bold text-slate-900 mb-1">Performance by Official NDAEB Domain</h3>
+        <p class="text-xs text-slate-500 mb-5">Identify priority study domains below the 70% target threshold.</p>
+        <div id="domain-breakdown-container" class="space-y-4">
+          <!-- Dynamically rendered domain bars -->
+        </div>
+      </div>
+
+      <!-- Filterable Full Question Review -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Full Question-by-Question Review</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Includes your selected answer, correct answer, and complete option rationales.</p>
+          </div>
+          <!-- Filter Buttons -->
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 no-print self-start">
+            <button data-filter="all" class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+              All (30)
+            </button>
+            <button data-filter="incorrect" class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Incorrect (<span id="filter-incorrect-count">0</span>)
+            </button>
+            <button data-filter="flagged" class="review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+              Flagged (<span id="filter-flagged-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <div id="review-list-container" class="space-y-6">
+          <!-- Dynamically rendered review cards -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Confirmation Modal (replaces native confirm/alert) -->
+  <div id="modal-overlay" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 max-w-md w-full p-6">
+      <h3 id="modal-title" class="text-lg font-bold text-slate-900 mb-2">Submit Exam?</h3>
+      <p id="modal-body" class="text-sm text-slate-600 leading-relaxed mb-6">
+        Are you sure you want to submit your exam and view your final results?
+      </p>
+      <div class="flex items-center justify-end gap-3">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-sm font-semibold transition">
+          Cancel
+        </button>
+        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-4 mt-auto no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs text-slate-500">
+      NDAEB Level II Dental Assistant Practice Exam • For educational and certification preparation purposes (Canadian FDI &amp; IPAC Standards).
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * Complete 30-Question NDAEB Level II Blueprint Question Bank
+     * - Correct answers evenly distributed across indices 0 (A), 1 (B), 2 (C), 3 (D)
+     * - Includes clinical hints and option-by-option rationales
+     * - Uses proper HTML entities (≤, °)
+     */
+    const CASE_VIGNETTES = {
+      case1: {
+        badge: 'Case 1 (Questions 13–15)',
+        title: 'Deep Class II Composite Resin Restoration — Tooth 15',
+        summary: 'A 54-year-old patient is undergoing a deep Class II (MO) composite resin restoration on tooth 15. Apply restorative dentistry, matrix/wedge placement, and light-curing principles to the following three linked questions.'
+      },
+      case2: {
+        badge: 'Case 2 (Questions 16–18)',
+        title: 'Adult Intraoral Radiography & Radiation Safety',
+        summary: 'A dental assistant is exposing and evaluating intraoral radiographs for an adult new patient in accordance with Health Canada Safety Code 30 and the ALARA principle.'
+      },
+      case3: {
+        badge: 'Case 3 (Questions 19–21)',
+        title: 'Medical Emergencies in the Dental Office',
+        summary: 'A 62-year-old male patient with a history of stable angina and Type 1 diabetes is receiving dental care. Apply Canadian dental medical emergency protocols to the following three clinical scenarios.'
+      }
+    };
+
+    const QUESTIONS = [
+      // Q1 - Ethical & Legal Practice (Correct: C / index 2)
+      {
+        id: 1,
+        domain: 'Ethical & Legal Practice',
+        question: "A patient calls the dental office asking for a copy of their adult spouse's latest radiographic report and treatment plan. Under Canadian health privacy legislation, what is the dental assistant's legal obligation?",
+        options: [
+          "Release the records immediately after verifying the caller's marriage certificate or shared address",
+          "Summarize the treatment plan verbally over the phone but withhold the radiographic images",
+          "Decline to release the information without the patient's explicit written consent",
+          "Email the records directly to the spouse's family physician instead of the caller"
+        ],
+        correctIndex: 2,
+        hint: "Under Canadian privacy laws (PIPEDA / provincial PHIPA), adult patients have an independent legal right to health information confidentiality, even from spouses.",
+        rationales: [
+          "Incorrect. Marriage or a shared address does not grant automatic legal access to another competent adult's personal health information.",
+          "Incorrect. Verbal disclosure of protected health information without authorization is still a breach of patient confidentiality.",
+          "Correct. Under Canadian health privacy legislation (PIPEDA and provincial equivalents), personal health information of a competent adult cannot be disclosed to a spouse or third party without the patient's explicit consent.",
+          "Incorrect. Sharing dental records with an external physician without patient authorization also violates privacy legislation unless permitted for circle-of-care referral."
+        ]
+      },
+      // Q2 - Ethical & Legal Practice (Correct: B / index 1)
+      {
+        id: 2,
+        domain: 'Ethical & Legal Practice',
+        question: "While updating a patient's paper dental chart, the dental assistant mistakenly records an MOD composite on tooth 26 instead of tooth 16. What is the legally acceptable way to correct this entry?",
+        options: [
+          "Apply correction fluid neatly over the wrong tooth number and write '16' once dry",
+          "Draw a single line through the error, enter the correct information, and add the date and initials",
+          "Erase the entry completely with a pencil eraser so the chart remains clean and legible",
+          "Remove and shred the chart page, then transcribe all previous notes onto a fresh sheet"
+        ],
+        correctIndex: 1,
+        hint: "A dental chart is a legal document; any correction must preserve the original entry so it remains readable and traceable.",
+        rationales: [
+          "Incorrect. Using correction fluid (white-out) obscures the original record and can be viewed as tampering in a legal proceeding.",
+          "Correct. Legal charting standards require drawing a single line through the error (leaving it legible), writing the correct entry, and signing with the date and initials.",
+          "Incorrect. Chart entries must be made in permanent ink and never erased.",
+          "Incorrect. Destroying or rewriting original clinical chart pages compromises the legal integrity of the patient record."
+        ]
+      },
+      // Q3 - Dental Sciences (Correct: A / index 0)
+      {
+        id: 3,
+        domain: 'Dental Sciences',
+        question: "During an intraoral examination, the dental assistant notices a small raised papilla on the buccal mucosa directly opposite the maxillary second molar (tooth 17). Which anatomical structure opens at this site?",
+        options: [
+          "Stensen's duct from the parotid gland",
+          "Wharton's duct from the submandibular gland",
+          "Bartholin's duct from the sublingual gland",
+          "Incisive papilla over the nasopalatine canal"
+        ],
+        correctIndex: 0,
+        hint: "Recall which major salivary gland is located in front of the ear and drains into the upper posterior cheek mucosa.",
+        rationales: [
+          "Correct. Stensen's duct (parotid duct) opens at the parotid papilla on the buccal mucosa opposite the maxillary second molar (17/27).",
+          "Incorrect. Wharton's duct opens at the sublingual caruncle on the floor of the mouth, lingual to the mandibular anterior teeth.",
+          "Incorrect. Bartholin's duct (major sublingual duct) drains into the floor of the mouth near the sublingual fold.",
+          "Incorrect. The incisive papilla is located on the anterior hard palate directly lingual to the maxillary central incisors."
+        ]
+      },
+      // Q4 - Dental Sciences (Correct: D / index 3)
+      {
+        id: 4,
+        domain: 'Dental Sciences',
+        question: "A patient with a history of broad-spectrum antibiotic use presents with creamy white plaques on the buccal mucosa and tongue. When gently wiped with sterile gauze, the plaques rub off, leaving a raw, erythematous, bleeding base. Which condition is most consistent with this presentation?",
+        options: [
+          "Oral leukoplakia",
+          "Reticular lichen planus",
+          "Linea alba",
+          "Pseudomembranous candidiasis"
+        ],
+        correctIndex: 3,
+        hint: "Broad-spectrum antibiotics disrupt normal oral flora, allowing an opportunistic fungal infection whose white plaques can be wiped away.",
+        rationales: [
+          "Incorrect. Oral leukoplakia is a white patch or plaque that cannot be wiped off and cannot be characterized clinically as any other disease.",
+          "Incorrect. Reticular lichen planus presents as lace-like white striae (Wickham's striae) that do not wipe off.",
+          "Incorrect. Linea alba is a benign, non-removable white hyperkeratotic line along the buccal mucosa at the occlusal plane.",
+          "Correct. Pseudomembranous candidiasis (thrush), caused by Candida albicans overgrowth after antibiotic therapy, characteristically wipes off with gauze to reveal a raw, red, bleeding surface."
+        ]
+      },
+      // Q5 - Dental Sciences (Correct: B / index 1)
+      {
+        id: 5,
+        domain: 'Dental Sciences',
+        question: "According to current Canadian Dental Association and American Heart Association guidelines, which cardiac condition requires prophylactic antibiotics prior to invasive dental procedures that manipulate gingival tissue?",
+        options: [
+          "Mitral valve prolapse without regurgitation",
+          "Prosthetic cardiac valve",
+          "Controlled essential hypertension",
+          "History of coronary artery bypass graft (CABG) surgery"
+        ],
+        correctIndex: 1,
+        hint: "Antibiotic prophylaxis for infective endocarditis is reserved only for patients at the highest risk of adverse outcomes from endocarditis.",
+        rationales: [
+          "Incorrect. Mitral valve prolapse no longer requires antibiotic prophylaxis under current CDA/AHA guidelines.",
+          "Correct. Patients with prosthetic cardiac valves (or prosthetic material used for valve repair) are at highest risk for infective endocarditis and require antibiotic prophylaxis for invasive dental procedures.",
+          "Incorrect. Controlled hypertension does not predispose a patient to infective endocarditis and does not require antibiotic premedication.",
+          "Incorrect. Coronary artery bypass grafts and cardiac stents do not require infective endocarditis prophylaxis."
+        ]
+      },
+      // Q6 - Clinical Support Procedures (Correct: A / index 0)
+      {
+        id: 6,
+        domain: 'Clinical Support Procedures',
+        question: "Under the Spaulding Classification system used in Canadian infection prevention and control standards, how is a stainless-steel periodontal probe classified?",
+        options: [
+          "Critical item",
+          "Semi-critical item",
+          "Non-critical item",
+          "Single-use environmental surface"
+        ],
+        correctIndex: 0,
+        hint: "Think about whether a periodontal probe penetrates soft tissue or contacts sterile tissue/bloodstream within the gingival sulcus.",
+        rationales: [
+          "Correct. Because periodontal probes penetrate the gingival sulcus and frequently contact blood or penetrate soft tissue, they are classified as critical items and must be heat-sterilized between patients.",
+          "Incorrect. Semi-critical items contact intact mucous membranes or non-intact skin without penetrating soft tissue or bone (e.g., mouth mirrors, amalgam condensers).",
+          "Incorrect. Non-critical items contact only intact skin (e.g., blood pressure cuffs, radiograph tubehead).",
+          "Incorrect. A stainless-steel periodontal probe is a reusable critical instrument, not an environmental surface."
+        ]
+      },
+      // Q7 - Clinical Support Procedures (Correct: C / index 2)
+      {
+        id: 7,
+        domain: 'Clinical Support Procedures',
+        question: "What is the key difference between a Type 1 chemical indicator (autoclave tape) and a Type 5 integrating chemical indicator placed inside a sterilization pouch?",
+        options: [
+          "Type 1 indicators contain bacterial spores, whereas Type 5 indicators use color-changing ink",
+          "Type 1 indicators are placed inside the pouch, whereas Type 5 indicators are taped on the outside",
+          "Type 1 indicators confirm exposure to heat only, whereas Type 5 indicators react to all critical sterilization parameters",
+          "Type 1 indicators verify sterility for 30 days, whereas Type 5 indicators verify sterility indefinitely"
+        ],
+        correctIndex: 2,
+        hint: "Type 1 is a 'process indicator' distinguishing processed from unprocessed packages, while Type 5 is an 'integrator' measuring time, temperature, and steam.",
+        rationales: [
+          "Incorrect. Neither Type 1 nor Type 5 chemical indicators contain live bacterial spores; biological indicators (spore tests) use Geobacillus stearothermophilus.",
+          "Incorrect. Type 1 indicators are external process indicators, whereas Type 5 integrating indicators are placed inside each package.",
+          "Correct. Type 1 process indicators only confirm exposure to heat (processed vs. unprocessed), while Type 5 integrators react to all critical variables (time, temperature, and saturated steam).",
+          "Incorrect. Chemical indicators do not determine shelf-life duration; sterility is event-related based on package integrity."
+        ]
+      },
+      // Q8 - Clinical Support Procedures (Correct: D / index 3)
+      {
+        id: 8,
+        domain: 'Clinical Support Procedures',
+        question: "All of the following are proper infection control practices when using an ultrasonic cleaner for instrument processing EXCEPT:",
+        options: [
+          "Keeping the lid tightly closed during operation to contain aerosols",
+          "Placing instruments in a perforated basket or cassette rather than directly on the tank bottom",
+          "Changing the ultrasonic solution at least daily or sooner if visibly soiled",
+          "Using plain tap water without a dedicated ultrasonic enzymatic detergent"
+        ],
+        correctIndex: 3,
+        hint: "Look for the option that undermines cavitation efficiency and organic bioburden removal.",
+        rationales: [
+          "Incorrect (this IS proper practice). Keeping the lid closed prevents contaminated aerosols from escaping into the reprocessing area.",
+          "Incorrect (this IS proper practice). A basket or cassette suspends instruments for optimal cavitation and protects the tank floor from damage.",
+          "Incorrect (this IS proper practice). Ultrasonic solutions must be changed at least daily, or sooner when visibly cloudy, to maintain cleaning efficacy.",
+          "Correct (this is the EXCEPTION). Plain tap water lacks surfactants and enzymes needed to break down blood and protein debris; a dedicated ultrasonic enzymatic cleaner must be used."
+        ]
+      },
+      // Q9 - Clinical Support Procedures (Correct: B / index 1)
+      {
+        id: 9,
+        domain: 'Clinical Support Procedures',
+        question: "According to Canadian and CDC infection control guidelines, what is the maximum allowable heterotrophic bacterial count for dental unit waterline (DUWL) output used in non-surgical procedures?",
+        options: [
+          "≤ 50 CFU/mL",
+          "≤ 500 CFU/mL",
+          "≤ 1,000 CFU/mL",
+          "≤ 5,000 CFU/mL"
+        ],
+        correctIndex: 1,
+        hint: "Non-surgical dental procedural water must meet the same microbiological standard as safe drinking water.",
+        rationales: [
+          "Incorrect. 50 CFU/mL is far stricter than the established potable drinking water standard for non-surgical DUWLs.",
+          "Correct. Both Canadian IPAC guidelines and the CDC specify that non-surgical dental unit waterline output must contain ≤ 500 CFU/mL of heterotrophic bacteria (matching safe drinking water standards).",
+          "Incorrect. 1,000 CFU/mL exceeds the safe drinking water threshold and requires waterline shock treatment.",
+          "Incorrect. 5,000 CFU/mL represents heavy biofilm contamination and is unacceptable for clinical care."
+        ]
+      },
+      // Q10 - Patient Records (Correct: C / index 2)
+      {
+        id: 10,
+        domain: 'Patient Records',
+        question: "Using the FDI (ISO 3950) tooth numbering system standard in Canada, which tooth is designated as tooth 64?",
+        options: [
+          "Maxillary right primary first molar",
+          "Mandibular left primary first molar",
+          "Maxillary left primary first molar",
+          "Maxillary left permanent first premolar"
+        ],
+        correctIndex: 2,
+        hint: "In FDI primary dentition, quadrants 5, 6, 7, and 8 correspond to UR, UL, LL, and LR, and teeth are numbered 1 through 5 from the midline.",
+        rationales: [
+          "Incorrect. The maxillary right primary first molar is designated as tooth 54.",
+          "Incorrect. The mandibular left primary first molar is designated as tooth 74.",
+          "Correct. In FDI notation, quadrant 6 is the maxillary left primary quadrant, and position 4 from the midline is the primary first molar (tooth 64).",
+          "Incorrect. Permanent teeth use quadrants 1–4; the maxillary left permanent first premolar is tooth 24."
+        ]
+      },
+      // Q11 - Patient Records (Correct: A / index 0)
+      {
+        id: 11,
+        domain: 'Patient Records',
+        question: "Prior to a routine restorative appointment, a patient's blood pressure is measured at 184/112 mmHg. After the patient rests quietly for 5 minutes, a repeat reading on the opposite arm is 182/110 mmHg. What is the appropriate clinical protocol?",
+        options: [
+          "Defer elective dental treatment and refer the patient for immediate medical evaluation",
+          "Proceed with the restorative appointment using local anesthetic without epinephrine",
+          "Administer sublingual nitroglycerin and recheck the blood pressure in 15 minutes",
+          "Place the patient in the Trendelenburg position and proceed with treatment"
+        ],
+        correctIndex: 0,
+        hint: "A sustained reading of ≥ 180 systolic or ≥ 110–120 diastolic constitutes a hypertensive crisis.",
+        rationales: [
+          "Correct. Persistent blood pressure ≥ 180/110 mmHg (hypertensive crisis) is an absolute contraindication to elective dental care; treatment must be deferred with immediate medical referral.",
+          "Incorrect. Elective dental procedures must not be performed at this blood pressure level due to high risk of stroke or myocardial infarction.",
+          "Incorrect. Nitroglycerin is indicated for angina pectoris, not as a routine dental office antihypertensive.",
+          "Incorrect. The Trendelenburg position increases venous return and intracranial pressure, which is dangerous in severe hypertension."
+        ]
+      },
+      // Q12 - Patient Records (Correct: D / index 3)
+      {
+        id: 12,
+        domain: 'Patient Records',
+        question: "During charting, the dentist dictates caries on the mesial surface of tooth 11 that extends into and involves the incisal angle. Under G.V. Black's classification system, how is this lesion charted?",
+        options: [
+          "Class I",
+          "Class II",
+          "Class III",
+          "Class IV"
+        ],
+        correctIndex: 3,
+        hint: "Class III and Class IV both involve proximal surfaces of anterior teeth—distinguish them by whether the incisal edge/angle is involved.",
+        rationales: [
+          "Incorrect. Class I lesions occur in pits and fissures of posterior occlusal surfaces, buccal/lingual pits of molars, or lingual pits of maxillary incisors.",
+          "Incorrect. Class II lesions involve the proximal surfaces of posterior teeth (premolars and molars).",
+          "Incorrect. Class III lesions involve the proximal surfaces of anterior teeth WITHOUT involving the incisal angle.",
+          "Correct. Class IV lesions involve the proximal surfaces of anterior teeth AND extend into the incisal edge or angle."
+        ]
+      },
+      // Q13 - Patient Care Procedures | Case 1 Q1/3 (Correct: B / index 1)
+      {
+        id: 13,
+        domain: 'Patient Care Procedures',
+        caseId: 'case1',
+        question: "[Case 1 — Q1/3] A 54-year-old patient is scheduled for a deep Class II (MO) composite resin restoration on tooth 15. After caries excavation, the axial wall is very close to the pulp chamber with no visible pulpal exposure. Which cavity liner is best indicated to stimulate reparative dentin formation?",
+        options: [
+          "Zinc oxide-eugenol (ZOE)",
+          "Calcium hydroxide",
+          "Copal cavity varnish",
+          "Zinc phosphate cement"
+        ],
+        correctIndex: 1,
+        hint: "Choose a biocompatible liner with high alkalinity that promotes secondary/reparative dentin and does not inhibit composite resin polymerization.",
+        rationales: [
+          "Incorrect. Eugenol in ZOE inhibits the polymerization (setting) of composite resin restorations.",
+          "Correct. Calcium hydroxide has an alkaline pH that stimulates odontoblasts to form reparative (secondary) dentin and is compatible with composite resin when covered by a base/liner.",
+          "Incorrect. Cavity varnish is not used under composite resins because its solvents interfere with resin bonding and it does not stimulate reparative dentin.",
+          "Incorrect. Zinc phosphate is acidic and irritating to a deep pulp if placed directly over thin dentin without a protective liner."
+        ]
+      },
+      // Q14 - Patient Care Procedures | Case 1 Q2/3 (Correct: C / index 2)
+      {
+        id: 14,
+        domain: 'Patient Care Procedures',
+        caseId: 'case1',
+        question: "[Case 1 — Q2/3] Continuing with the MO composite restoration on tooth 15, the dental assistant prepares to insert a wooden wedge to stabilize the matrix band at the gingival margin. From which direction should the wedge be inserted?",
+        options: [
+          "From the buccal embrasure toward the lingual (palatal)",
+          "From the occlusal surface straight down into the interproximal space",
+          "From the lingual (palatal) embrasure toward the buccal",
+          "From the distal embrasure toward the mesial"
+        ],
+        correctIndex: 2,
+        hint: "Wooden wedges are inserted from the widest embrasure space so the broad base adapts the matrix tightly against the gingival margin.",
+        rationales: [
+          "Incorrect. In posterior teeth, the buccal embrasure is generally narrower than the lingual/palatal embrasure.",
+          "Incorrect. Wedges are inserted horizontally through the gingival embrasure, never vertically from the occlusal.",
+          "Correct. Because the lingual (palatal) embrasure is anatomically wider than the buccal embrasure on posterior teeth, the wedge is inserted from the lingual toward the buccal.",
+          "Incorrect. A wedge is inserted buccolingually through the embrasure adjacent to the proximal box, not mesiodistally."
+        ]
+      },
+      // Q15 - Patient Care Procedures | Case 1 Q3/3 (Correct: A / index 0)
+      {
+        id: 15,
+        domain: 'Patient Care Procedures',
+        caseId: 'case1',
+        question: "[Case 1 — Q3/3] When restoring the deep MO preparation on tooth 15 with light-cured composite resin, why must the material be placed and cured in increments of 2 mm or less?",
+        options: [
+          "To ensure complete depth of cure and minimize polymerization shrinkage stress",
+          "To prevent the composite resin from bonding to the etched enamel walls",
+          "To allow air bubbles to remain trapped for thermal insulation",
+          "To increase the exothermic heat generated during light activation"
+        ],
+        correctIndex: 0,
+        hint: "Consider how far blue curing light can penetrate through resin and what happens to composite volume as it hardens.",
+        rationales: [
+          "Correct. Standard curing lights effectively polymerize conventional composite resin to a depth of about 2 mm; incremental layering also reduces C-factor polymerization shrinkage stress and microleakage.",
+          "Incorrect. Strong bonding to etched enamel and dentin is the primary goal of adhesive composite restorations.",
+          "Incorrect. Air voids weaken the restoration, cause staining, and must be avoided.",
+          "Incorrect. Excessive heat can damage the pulp; incremental curing actually helps control temperature rise."
+        ]
+      },
+      // Q16 - Patient Care Procedures | Case 2 Q1/3 (Correct: D / index 3)
+      {
+        id: 16,
+        domain: 'Patient Care Procedures',
+        caseId: 'case2',
+        question: "[Case 2 — Q1/3] A dental assistant is exposing intraoral radiographs for an adult new patient. While using the bisecting technique on a maxillary anterior periapical, the assistant accidentally applies excessive positive vertical angulation. How will the teeth appear on the resulting image?",
+        options: [
+          "Elongated",
+          "Overlapped interproximally",
+          "Cone-cut at the incisal edge",
+          "Foreshortened"
+        ],
+        correctIndex: 3,
+        hint: "Think of a shadow cast by the sun: when the sun is too high (steep/excessive vertical angle), shadows become short.",
+        rationales: [
+          "Incorrect. Elongation occurs when vertical angulation is insufficient (too flat).",
+          "Incorrect. Interproximal overlapping is caused by incorrect horizontal angulation, not vertical angulation.",
+          "Incorrect. Cone-cutting occurs when the PID is not centered over the receptor.",
+          "Correct. Excessive vertical angulation in the bisecting technique causes the radiographic image of the teeth to appear foreshortened (short and blunted)."
+        ]
+      },
+      // Q17 - Patient Care Procedures | Case 2 Q2/3 (Correct: B / index 1)
+      {
+        id: 17,
+        domain: 'Patient Care Procedures',
+        caseId: 'case2',
+        question: "[Case 2 — Q2/3] Reviewing the adult patient's premolar bitewing radiograph, the dental assistant sees significant overlapping of the interproximal contact areas. What is the primary cause of this error?",
+        options: [
+          "Insufficient vertical angulation of the PID",
+          "Incorrect horizontal angulation of the PID",
+          "Patient movement during the exposure",
+          "Receptor placed backward in the mouth"
+        ],
+        correctIndex: 1,
+        hint: "To open interproximal contacts on a bitewing, the central ray must pass perpendicular to the receptor and directly through the contact areas.",
+        rationales: [
+          "Incorrect. Vertical angulation errors cause elongation or foreshortening, not horizontal contact overlapping.",
+          "Correct. Incorrect horizontal angulation directs the X-ray beam obliquely across the interproximal contacts instead of straight through them, causing overlapped contacts.",
+          "Incorrect. Patient movement causes generalized image blurring, not isolated interproximal overlapping.",
+          "Incorrect. A backward film/receptor produces a lighter image with a herringbone/tire-track pattern (on film) or blank/artifact image, not contact overlap."
+        ]
+      },
+      // Q18 - Patient Care Procedures | Case 2 Q3/3 (Correct: C / index 2)
+      {
+        id: 18,
+        domain: 'Patient Care Procedures',
+        caseId: 'case2',
+        question: "[Case 2 — Q3/3] In alignment with Health Canada Safety Code 30 and the ALARA principle, which technical measure provides the single greatest reduction in patient radiation dose during intraoral radiography?",
+        options: [
+          "Increasing the exposure time while lowering the kVp",
+          "Using D-speed film instead of F-speed film or digital sensors",
+          "Switching from round collimation to rectangular collimation",
+          "Shortening the position-indicating device (PID) from 16 inches to 8 inches"
+        ],
+        correctIndex: 2,
+        hint: "Matching the shape of the X-ray beam to the shape of the rectangular intraoral receptor dramatically cuts unnecessary tissue exposure.",
+        rationales: [
+          "Incorrect. Lowering kVp and increasing exposure time increases patient skin dose.",
+          "Incorrect. D-speed film requires significantly more radiation than F-speed film or digital sensors.",
+          "Correct. Rectangular collimation restricts the beam to the exact size and shape of the intraoral receptor, reducing patient radiation dose by approximately 60% compared to round collimation.",
+          "Incorrect. A longer PID (e.g., 16-inch) reduces beam divergence and exposes less tissue volume than a shorter 8-inch PID."
+        ]
+      },
+      // Q19 - Patient Care Procedures | Case 3 Q1/3 (Correct: A / index 0)
+      {
+        id: 19,
+        domain: 'Patient Care Procedures',
+        caseId: 'case3',
+        question: "[Case 3 — Q1/3] A 62-year-old male with a history of stable angina and Type 1 diabetes develops crushing substernal chest pain radiating to his left shoulder during a procedure. Treatment is stopped, he is seated upright, and he takes one dose of sublingual nitroglycerin. If pain persists, what is the maximum number of nitroglycerin doses that may be given at 5-minute intervals before presuming myocardial infarction and activating EMS?",
+        options: [
+          "3 doses over 15 minutes",
+          "1 dose over 5 minutes",
+          "5 doses over 25 minutes",
+          "Unlimited doses until chest pain resolves"
+        ],
+        correctIndex: 0,
+        hint: "Recall the standard 'Rule of 3s / 5-minute intervals' for sublingual nitroglycerin in suspected angina.",
+        rationales: [
+          "Correct. Up to 3 doses of sublingual nitroglycerin may be administered at 5-minute intervals (total 15 minutes). If pain is unrelieved, myocardial infarction is presumed and EMS must be activated immediately.",
+          "Incorrect. While EMS may be called early if symptoms worsen, the standard maximum protocol for stable angina is up to 3 doses spaced 5 minutes apart.",
+          "Incorrect. Giving 5 doses delays critical emergency care for myocardial infarction and risks severe hypotension.",
+          "Incorrect. Unlimited nitroglycerin can cause life-threatening hypotension and delays emergency cardiac intervention."
+        ]
+      },
+      // Q20 - Patient Care Procedures | Case 3 Q2/3 (Correct: D / index 3)
+      {
+        id: 20,
+        domain: 'Patient Care Procedures',
+        caseId: 'case3',
+        question: "[Case 3 — Q2/3] At a subsequent morning visit, the same 62-year-old diabetic patient mentions he took his insulin but skipped breakfast. Halfway through the appointment, he becomes tremulous, diaphoretic, pale, and confused, though he remains conscious and able to swallow. What is the immediate treatment?",
+        options: [
+          "Administer an additional dose of rapid-acting insulin",
+          "Place the patient supine and administer sublingual nitroglycerin",
+          "Withhold all oral intake and wait 20 minutes to re-evaluate",
+          "Administer a fast-acting oral carbohydrate such as glucose gel or fruit juice"
+        ],
+        correctIndex: 3,
+        hint: "Taking insulin without eating causes blood glucose to drop rapidly (hypoglycemia). Because the patient is conscious and able to swallow, oral sugar is safe and fast.",
+        rationales: [
+          "Incorrect. Giving more insulin would dangerously worsen hypoglycemia and could induce coma or death.",
+          "Incorrect. Nitroglycerin treats angina, not hypoglycemia, and could worsen dizziness.",
+          "Incorrect. Waiting without treating hypoglycemia risks rapid progression to seizures and unconsciousness.",
+          "Correct. A conscious, swallowing patient with hypoglycemia should immediately receive a fast-acting oral carbohydrate (e.g., 15 g of glucose gel, regular juice, or non-diet soda)."
+        ]
+      },
+      // Q21 - Patient Care Procedures | Case 3 Q3/3 (Correct: B / index 1)
+      {
+        id: 21,
+        domain: 'Patient Care Procedures',
+        caseId: 'case3',
+        question: "[Case 3 — Q3/3] If a patient in the dental chair develops acute anaphylaxis characterized by generalized urticaria, facial angioedema, and audible wheezing, what is the first-line emergency medication and preferred route of administration?",
+        options: [
+          "Oral diphenhydramine (Benadryl) 50 mg",
+          "Epinephrine 0.3 mg intramuscularly into the anterolateral thigh",
+          "Inhaled salbutamol (albuterol) 2 puffs only",
+          "Sublingual nitroglycerin 0.4 mg"
+        ],
+        correctIndex: 1,
+        hint: "Anaphylaxis is a life-threatening systemic allergic reaction requiring rapid vasoconstriction and bronchodilation via the vastus lateralis muscle.",
+        rationales: [
+          "Incorrect. Antihistamines are secondary/adjunctive medications and act far too slowly to reverse airway obstruction or shock in anaphylaxis.",
+          "Correct. Epinephrine (0.3 mg for adults, 1:1,000) injected intramuscularly into the anterolateral thigh (vastus lateralis) is the definitive first-line treatment for anaphylaxis.",
+          "Incorrect. A bronchodilator inhaler may be used as an adjunct for persistent wheezing, but it does not treat hypotension or laryngeal edema.",
+          "Incorrect. Nitroglycerin is a vasodilator and would worsen anaphylactic shock."
+        ]
+      },
+      // Q22 - Patient Care Procedures (Correct: A / index 0)
+      {
+        id: 22,
+        domain: 'Patient Care Procedures',
+        question: "In four-handed dentistry with a right-handed dentist, which clock-face range represents the transfer zone where instruments and materials are safely exchanged?",
+        options: [
+          "4:00 to 7:00 o'clock",
+          "2:00 to 4:00 o'clock",
+          "7:00 to 12:00 o'clock",
+          "12:00 to 2:00 o'clock"
+        ],
+        correctIndex: 0,
+        hint: "Picture the patient's head as a clock face: 12:00 is behind the head, 7:00–12:00 is the right-handed operator's zone, and 2:00–4:00 is the assistant's zone.",
+        rationales: [
+          "Correct. For a right-handed operator, the transfer zone is located from 4:00 to 7:00 o'clock (directly over the patient's chest/chin area, never over the eyes).",
+          "Incorrect. 2:00 to 4:00 o'clock is the dental assistant's zone for a right-handed dentist.",
+          "Incorrect. 7:00 to 12:00 o'clock is the operator's zone for a right-handed dentist.",
+          "Incorrect. 12:00 to 2:00 o'clock is the static zone where mobile carts and less frequently used equipment are positioned."
+        ]
+      },
+      // Q23 - Patient Care Procedures (Correct: C / index 2)
+      {
+        id: 23,
+        domain: 'Patient Care Procedures',
+        question: "A dental assistant is preparing to hand-mix a putty-wash addition silicone (polyvinyl siloxane) impression material for a crown preparation. Why must the assistant wear vinyl or nitrile gloves rather than powdered latex gloves?",
+        options: [
+          "Latex gloves accelerate the setting time so rapidly that the tray cannot be seated",
+          "Latex gloves dissolve when exposed to silicone oils",
+          "Sulfur compounds in latex gloves inhibit the platinum catalyst and prevent polymerization",
+          "Nitrile gloves are required to keep the impression material hydrophilic"
+        ],
+        correctIndex: 2,
+        hint: "Addition silicone relies on a platinum salt catalyst that is chemically poisoned by a specific element found in vulcanized latex.",
+        rationales: [
+          "Incorrect. Latex does not accelerate setting; it prevents the putty from setting properly.",
+          "Incorrect. Latex gloves do not dissolve in polyvinyl siloxane putty.",
+          "Correct. Sulfur compounds used in the manufacturing (vulcanization) of latex gloves poison the platinum catalyst in addition silicone (PVS), inhibiting polymerization and leaving a tacky, unset surface.",
+          "Incorrect. Glove material does not control the hydrophilicity of the impression material."
+        ]
+      },
+      // Q24 - Patient Care Procedures (Correct: D / index 3)
+      {
+        id: 24,
+        domain: 'Patient Care Procedures',
+        question: "All of the following are appropriate post-operative instructions to give a patient for the first 24 hours following a simple tooth extraction EXCEPT:",
+        options: [
+          "Bite firmly on the folded sterile gauze pad for 30 to 45 minutes to promote clot formation",
+          "Apply an ice pack externally to the cheek for 20 minutes on and 20 minutes off to minimize swelling",
+          "Avoid smoking, drinking through a straw, or spitting forcefully",
+          "Rinse the mouth vigorously with warm salt water every two hours starting immediately"
+        ],
+        correctIndex: 3,
+        hint: "Protecting the newly formed blood clot in the socket is the #1 priority during the first 24 hours to prevent alveolar osteitis (dry socket).",
+        rationales: [
+          "Incorrect (this IS appropriate). Firm pressure on gauze helps achieve hemostasis and establish a stable blood clot.",
+          "Incorrect (this IS appropriate). Intermittent cold compresses during the first 24 hours help limit post-operative edema.",
+          "Incorrect (this IS appropriate). Suction and negative pressure from straws, smoking, or spitting can dislodge the clot.",
+          "Correct (this is the EXCEPTION). Vigorous rinsing during the first 24 hours will dislodge the blood clot and cause dry socket; gentle warm salt-water rinses should begin after 24 hours."
+        ]
+      },
+      // Q25 - Practice Management (Correct: B / index 1)
+      {
+        id: 25,
+        domain: 'Practice Management',
+        question: "In dental practice management, what is the primary purpose of reserving 'buffer time' in the daily appointment schedule?",
+        options: [
+          "To allow clinical staff to leave early if no walk-in patients arrive",
+          "To accommodate acute emergency patients and absorb unexpected procedural delays",
+          "To double-book hygiene patients during peak afternoon hours",
+          "To schedule multi-hour prosthodontic rehabilitations"
+        ],
+        correctIndex: 1,
+        hint: "Buffer time acts as a built-in shock absorber to keep the office running on schedule when the unexpected happens.",
+        rationales: [
+          "Incorrect. Buffer time is designed for patient care continuity and schedule stability, not early dismissal.",
+          "Correct. Buffer time is intentionally reserved in the daily schedule to see acute dental emergencies (e.g., toothache, fractured tooth) and absorb unforeseen clinical delays without falling behind.",
+          "Incorrect. Buffer time is open/unbooked time, not double-booking.",
+          "Incorrect. Long, complex procedures are pre-scheduled in prime dedicated blocks, not buffer slots."
+        ]
+      },
+      // Q26 - Practice Management (Correct: A / index 0)
+      {
+        id: 26,
+        domain: 'Practice Management',
+        question: "When managing clinical inventory in a dental office, what does the 'reorder point' for a consumable supply represent?",
+        options: [
+          "The minimum stock quantity at which a new order must be placed to cover delivery lead time",
+          "The maximum number of boxes that can physically fit in the supply closet",
+          "The expiration date printed on the manufacturer's outer carton",
+          "The total annual quantity of an item consumed by the practice"
+        ],
+        correctIndex: 0,
+        hint: "A reorder point ensures the clinic never runs out of gloves, composite, or anesthetic while waiting for a shipment to arrive.",
+        rationales: [
+          "Correct. The reorder point is the predetermined minimum stock level that triggers a new purchase order so replacement stock arrives before existing supplies are depleted.",
+          "Incorrect. Maximum storage capacity is the par level or maximum stock limit, not the reorder point.",
+          "Incorrect. Expiration dates govern stock rotation (FIFO — First In, First Out), not the reorder point.",
+          "Incorrect. Annual usage helps calculate inventory budgets, whereas the reorder point is based on rate of use plus supplier lead time."
+        ]
+      },
+      // Q27 - Preventive Procedures (Correct: C / index 2)
+      {
+        id: 27,
+        domain: 'Preventive Procedures',
+        question: "Which toothbrushing method is most widely recommended for adult patients with gingivitis or periodontal disease because it positions the bristles at a 45° angle toward the apex to clean inside the gingival sulcus?",
+        options: [
+          "Fones circular technique",
+          "Horizontal scrub technique",
+          "Modified Bass technique",
+          "Charter's technique"
+        ],
+        correctIndex: 2,
+        hint: "This sulcular brushing technique uses gentle vibratory strokes at a 45° apical angle followed by a sweep toward the occlusal/incisal surface.",
+        rationales: [
+          "Incorrect. The Fones (circular) technique is primarily taught to young children because it is easy to learn, not for adult sulcular plaque removal.",
+          "Incorrect. The horizontal scrub technique is discouraged because it can cause cervical abrasion and gingival recession.",
+          "Correct. The Modified Bass technique directs soft bristles at a 45° angle into the gingival sulcus to disrupt subgingival and marginal plaque, making it ideal for gingivitis and periodontal disease.",
+          "Incorrect. Charter's technique angles bristles toward the occlusal/incisal surface (45° away from the apex) and is typically used around orthodontic brackets or fixed bridges."
+        ]
+      },
+      // Q28 - Preventive Procedures (Correct: D / index 3)
+      {
+        id: 28,
+        domain: 'Preventive Procedures',
+        question: "A 4-year-old child accidentally swallows a potentially toxic amount of professional topical fluoride gel during a preventive visit. The child is awake, alert, and has not vomited. What is the most appropriate immediate first-aid measure while contacting Poison Control?",
+        options: [
+          "Give the child plain water to dilute the fluoride in the stomach",
+          "Administer syrup of ipecac immediately to induce vomiting",
+          "Place the child in the Trendelenburg position and monitor breathing",
+          "Administer milk or a calcium-containing antacid to bind the fluoride"
+        ],
+        correctIndex: 3,
+        hint: "Calcium ions chemically bind to fluoride ions in the gastrointestinal tract to form an insoluble salt that prevents systemic absorption.",
+        rationales: [
+          "Incorrect. Plain water does not bind fluoride and may actually speed gastric emptying and absorption.",
+          "Incorrect. Syrup of ipecac is no longer recommended in modern Canadian/North American poison control protocols.",
+          "Incorrect. The Trendelenburg position does not reduce fluoride absorption and increases aspiration risk if vomiting occurs.",
+          "Correct. Administering milk or a calcium-containing antacid binds free fluoride ions into insoluble calcium fluoride, reducing systemic absorption while contacting Poison Control."
+        ]
+      },
+      // Q29 - Preventive Procedures (Correct: B / index 1)
+      {
+        id: 29,
+        domain: 'Preventive Procedures',
+        question: "All of the following are clinical indications for placing a pit and fissure sealant EXCEPT:",
+        options: [
+          "Deep, narrow occlusal pits and fissures on a newly erupted permanent molar",
+          "Radiographic evidence of interproximal dentinal caries on the same tooth",
+          "A child or adolescent with a history of high caries risk and xerostomia",
+          "Incipient (non-cavitated) enamel caries confined to the occlusal fissures"
+        ],
+        correctIndex: 1,
+        hint: "Sealants are preventive/arresting barriers for occlusal pits and fissures—look for a condition that requires a restorative Class II filling instead.",
+        rationales: [
+          "Incorrect (this IS an indication). Deep, retentive pits and fissures on newly erupted molars are the classic indication for sealants.",
+          "Correct (this is the EXCEPTION). Radiographic interproximal dentinal caries requires a Class II restoration, which will typically involve the occlusal surface and contraindicates a standalone sealant.",
+          "Incorrect (this IS an indication). High caries risk and xerostomia strongly support preventive sealant placement.",
+          "Incorrect (this IS an indication). Current evidence-based guidelines support sealing non-cavitated incipient occlusal enamel lesions to arrest progression."
+        ]
+      },
+      // Q30 - Preventive Procedures (Correct: A / index 0)
+      {
+        id: 30,
+        domain: 'Preventive Procedures',
+        question: "What is the primary clinical rationale for performing selective coronal polishing rather than routine full-mouth rubber-cup polishing on every patient?",
+        options: [
+          "Abrasive polishing paste removes the fluoride-rich outer layer of enamel and can abrade exposed cementum or dentin",
+          "Rubber-cup polishing is the only effective way to remove subgingival calculus",
+          "Coronal polishing permanently whitens intrinsic tetracycline staining",
+          "Selective polishing eliminates the need for oral hygiene instruction"
+        ],
+        correctIndex: 0,
+        hint: "Polishing is an abrasive procedure—consider what happens to the outermost mineral-rich enamel surface and softer root structures when polished unnecessarily.",
+        rationales: [
+          "Correct. Abrasive prophylaxis paste removes approximately 3–4 µm of the fluoride-rich outer enamel layer and can scratch or abrade exposed dentin, cementum, and esthetic restorations; therefore, polishing should be limited to stained surfaces.",
+          "Incorrect. Coronal polishing only removes extrinsic stain and soft plaque; it cannot remove calculus.",
+          "Incorrect. Polishing removes extrinsic surface stains only and has no effect on intrinsic staining such as tetracycline.",
+          "Incorrect. Patient-centered oral hygiene instruction remains essential regardless of whether selective polishing is performed."
+        ]
+      }
+    ];
+
+    const DOMAIN_ORDER = [
+      'Ethical & Legal Practice',
+      'Dental Sciences',
+      'Clinical Support Procedures',
+      'Patient Records',
+      'Patient Care Procedures',
+      'Practice Management',
+      'Preventive Procedures'
+    ];
+
+    const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+    const EXAM_DURATION_SECONDS = 36 * 60; // 36 minutes
+
+    // ==================== APPLICATION STATE ====================
+    let state = {
+      mode: 'practice', // 'practice' | 'exam'
+      currentIndex: 0,
+      answers: {}, // { [questionId]: optionIndex }
+      flagged: new Set(), // Set of questionIds
+      hintsShown: new Set(), // Set of questionIds
+      startTime: null,
+      endTime: null,
+      remainingSeconds: EXAM_DURATION_SECONDS,
+      timerInterval: null,
+      isSubmitted: false,
+      reviewFilter: 'all' // 'all' | 'incorrect' | 'flagged'
+    };
+
+    // ==================== DOM REFERENCES ====================
+    const els = {
+      viewStart: document.getElementById('view-start'),
+      viewExam: document.getElementById('view-exam'),
+      viewResults: document.getElementById('view-results'),
+      headerExamControls: document.getElementById('header-exam-controls'),
+      headerModeBadge: document.getElementById('header-mode-badge'),
+      headerTimer: document.getElementById('header-timer'),
+      timerDisplay: document.getElementById('timer-display'),
+      btnToggleNavMobile: document.getElementById('btn-toggle-nav-mobile'),
+      btnHeaderSubmit: document.getElementById('btn-header-submit'),
+      btnSidebarSubmit: document.getElementById('btn-sidebar-submit'),
+      btnStartPractice: document.getElementById('btn-start-practice'),
+      btnStartExam: document.getElementById('btn-start-exam'),
+      progressText: document.getElementById('progress-text'),
+      answeredCountText: document.getElementById('answered-count-text'),
+      progressBarFill: document.getElementById('progress-bar-fill'),
+      qNumberBadge: document.getElementById('q-number-badge'),
+      qDomainBadge: document.getElementById('q-domain-badge'),
+      btnFlagQuestion: document.getElementById('btn-flag-question'),
+      flagBtnLabel: document.getElementById('flag-btn-label'),
+      caseBanner: document.getElementById('case-banner'),
+      caseBadgeLabel: document.getElementById('case-badge-label'),
+      caseTitleLabel: document.getElementById('case-title-label'),
+      caseSummaryText: document.getElementById('case-summary-text'),
+      qStem: document.getElementById('q-stem'),
+      optionsContainer: document.getElementById('options-container'),
+      hintSection: document.getElementById('hint-section'),
+      btnShowHint: document.getElementById('btn-show-hint'),
+      hintBox: document.getElementById('hint-box'),
+      hintText: document.getElementById('hint-text'),
+      practiceRationaleBox: document.getElementById('practice-rationale-box'),
+      practiceFeedbackBanner: document.getElementById('practice-feedback-banner'),
+      practiceRationalesList: document.getElementById('practice-rationales-list'),
+      btnPrev: document.getElementById('btn-prev'),
+      btnNext: document.getElementById('btn-next'),
+      btnNextLabel: document.getElementById('btn-next-label'),
+      navSidebar: document.getElementById('nav-sidebar'),
+      navGrid: document.getElementById('nav-grid'),
+      navFlaggedCount: document.getElementById('nav-flagged-count'),
+      legendPracticeOnly: document.getElementById('legend-practice-only'),
+      // Results
+      resultPassBadge: document.getElementById('result-pass-badge'),
+      resultModeLabel: document.getElementById('result-mode-label'),
+      metricScore: document.getElementById('metric-score'),
+      metricPercent: document.getElementById('metric-percent'),
+      metricTime: document.getElementById('metric-time'),
+      metricFlagged: document.getElementById('metric-flagged'),
+      domainBreakdownContainer: document.getElementById('domain-breakdown-container'),
+      reviewListContainer: document.getElementById('review-list-container'),
+      filterIncorrectCount: document.getElementById('filter-incorrect-count'),
+      filterFlaggedCount: document.getElementById('filter-flagged-count'),
+      btnPrintResults: document.getElementById('btn-print-results'),
+      btnRetakeExam: document.getElementById('btn-retake-exam'),
+      // Modal
+      modalOverlay: document.getElementById('modal-overlay'),
+      modalTitle: document.getElementById('modal-title'),
+      modalBody: document.getElementById('modal-body'),
+      modalCancel: document.getElementById('modal-cancel'),
+      modalConfirm: document.getElementById('modal-confirm')
+    };
+
+    // ==================== HELPER FUNCTIONS ====================
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(Math.max(0, totalSeconds) / 60);
+      const secs = Math.max(0, totalSeconds) % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    let modalConfirmCallback = null;
+    function openModal(title, body, confirmLabel, onConfirm) {
+      els.modalTitle.textContent = title;
+      els.modalBody.textContent = body;
+      els.modalConfirm.textContent = confirmLabel;
+      modalConfirmCallback = onConfirm;
+      els.modalOverlay.classList.remove('hidden');
+    }
+
+    function closeModal() {
+      els.modalOverlay.classList.add('hidden');
+      modalConfirmCallback = null;
+    }
+
+    // ==================== EXAM LIFECYCLE ====================
+    function startSession(mode) {
+      clearInterval(state.timerInterval);
+      state = {
+        mode,
+        currentIndex: 0,
+        answers: {},
+        flagged: new Set(),
+        hintsShown: new Set(),
+        startTime: Date.now(),
+        endTime: null,
+        remainingSeconds: EXAM_DURATION_SECONDS,
+        timerInterval: null,
+        isSubmitted: false,
+        reviewFilter: 'all'
+      };
+
+      // Switch Views
+      els.viewStart.classList.add('hidden');
+      els.viewResults.classList.add('hidden');
+      els.viewExam.classList.remove('hidden');
+      els.headerExamControls.classList.remove('hidden');
+      els.headerExamControls.classList.add('flex');
+
+      // Mode-specific UI
+      if (mode === 'practice') {
+        els.headerModeBadge.textContent = 'Practice Mode';
+        els.headerModeBadge.className = 'hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-brand-50 text-brand-700 border border-brand-200';
+        els.headerTimer.classList.add('hidden');
+        els.headerTimer.classList.remove('flex');
+        els.legendPracticeOnly.classList.remove('hidden');
+      } else {
+        els.headerModeBadge.textContent = 'Exam Simulation';
+        els.headerModeBadge.className = 'hidden md:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-300';
+        els.headerTimer.classList.remove('hidden');
+        els.headerTimer.classList.add('flex');
+        els.legendPracticeOnly.classList.add('hidden');
+        startTimer();
+      }
+
+      renderQuestion();
+      renderNavigator();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startTimer() {
+      els.timerDisplay.textContent = formatTime(state.remainingSeconds);
+      els.headerTimer.classList.remove('bg-rose-50', 'border-rose-300', 'text-rose-700');
+      state.timerInterval = setInterval(() => {
+        state.remainingSeconds--;
+        els.timerDisplay.textContent = formatTime(state.remainingSeconds);
+
+        // Visual warning under 5 minutes
+        if (state.remainingSeconds <= 300) {
+          els.headerTimer.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-700');
+        }
+
+        if (state.remainingSeconds <= 0) {
+          clearInterval(state.timerInterval);
+          submitExam();
+        }
+      }, 1000);
+    }
+
+    function requestSubmitExam() {
+      const answeredCount = Object.keys(state.answers).length;
+      const unansweredCount = QUESTIONS.length - answeredCount;
+      const flaggedCount = state.flagged.size;
+
+      let message = `You have answered ${answeredCount} of ${QUESTIONS.length} questions.`;
+      if (unansweredCount > 0) {
+        message += ` There are still ${unansweredCount} unanswered question${unansweredCount > 1 ? 's' : ''}.`;
+      }
+      if (flaggedCount > 0) {
+        message += ` You also have ${flaggedCount} flagged item${flaggedCount > 1 ? 's' : ''}.`;
+      }
+      message += ' Ready to score your exam and view full clinical rationales?';
+
+      openModal('Submit Exam?', message, 'Submit & Score', submitExam);
+    }
+
+    function submitExam() {
+      clearInterval(state.timerInterval);
+      state.isSubmitted = true;
+      state.endTime = Date.now();
+
+      els.viewExam.classList.add('hidden');
+      els.headerExamControls.classList.add('hidden');
+      els.headerExamControls.classList.remove('flex');
+      els.viewResults.classList.remove('hidden');
+
+      renderResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== RENDER QUESTION ====================
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const userAnswer = state.answers[q.id];
+      const hasAnswered = userAnswer !== undefined;
+      const isPractice = state.mode === 'practice';
+      const isFlagged = state.flagged.has(q.id);
+
+      // Progress bar
+      const answeredTotal = Object.keys(state.answers).length;
+      els.progressText.textContent = `Question ${state.currentIndex + 1} of ${QUESTIONS.length}`;
+      els.answeredCountText.textContent = `${answeredTotal} / ${QUESTIONS.length} Answered`;
+      els.progressBarFill.style.width = `${((state.currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+      // Header badges
+      els.qNumberBadge.textContent = `Q${q.id}`;
+      els.qDomainBadge.textContent = q.domain;
+
+      // Flag button state
+      if (isFlagged) {
+        els.btnFlagQuestion.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-400 bg-amber-50 text-amber-800 text-xs font-semibold transition';
+        els.flagBtnLabel.textContent = 'Flagged';
+      } else {
+        els.btnFlagQuestion.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-300 text-xs font-semibold transition';
+        els.flagBtnLabel.textContent = 'Flag for Review';
+      }
+
+      // Case vignette banner
+      if (q.caseId && CASE_VIGNETTES[q.caseId]) {
+        const vignette = CASE_VIGNETTES[q.caseId];
+        els.caseBadgeLabel.textContent = vignette.badge;
+        els.caseTitleLabel.textContent = vignette.title;
+        els.caseSummaryText.textContent = vignette.summary;
+        els.caseBanner.classList.remove('hidden');
+      } else {
+        els.caseBanner.classList.add('hidden');
+      }
+
+      // Question stem
+      els.qStem.textContent = q.question;
+
+      // Options
+      els.optionsContainer.innerHTML = '';
+      q.options.forEach((optText, idx) => {
+        const isSelected = userAnswer === idx;
+        const isCorrect = idx === q.correctIndex;
+
+        let cardClass = 'border-slate-200 bg-white hover:border-brand-400 hover:bg-slate-50/70 text-slate-800';
+        let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+        let statusIcon = '';
+
+        if (isPractice && hasAnswered) {
+          if (isCorrect) {
+            cardClass = 'border-emerald-500 bg-emerald-50/70 text-emerald-950 ring-1 ring-emerald-500';
+            badgeClass = 'bg-emerald-600 text-white border-emerald-600';
+            statusIcon = '<span class="ml-auto text-emerald-700 font-bold text-xs shrink-0">✓ Correct</span>';
+          } else if (isSelected && !isCorrect) {
+            cardClass = 'border-rose-400 bg-rose-50/70 text-rose-950 ring-1 ring-rose-400';
+            badgeClass = 'bg-rose-600 text-white border-rose-600';
+            statusIcon = '<span class="ml-auto text-rose-700 font-bold text-xs shrink-0">✕ Your Answer</span>';
+          } else {
+            cardClass = 'border-slate-200 bg-slate-50/50 text-slate-500 opacity-80';
+          }
+        } else if (isSelected) {
+          cardClass = 'border-brand-600 bg-brand-50/60 text-brand-950 ring-1 ring-brand-600';
+          badgeClass = 'bg-brand-600 text-white border-brand-600';
+        }
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full text-left p-4 rounded-xl border-2 transition flex items-start gap-3.5 cursor-pointer ${cardClass}`;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg border flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${badgeClass}">
+            ${OPTION_LETTERS[idx]}
+          </span>
+          <span class="text-sm sm:text-base leading-snug flex-1">${optText}</span>
+          ${statusIcon}
+        `;
+        btn.addEventListener('click', () => selectOption(idx));
+        els.optionsContainer.appendChild(btn);
+      });
+
+      // Practice Mode: Hint section
+      if (isPractice) {
+        els.hintSection.classList.remove('hidden');
+        if (state.hintsShown.has(q.id)) {
+          els.hintText.textContent = q.hint;
+          els.hintBox.classList.remove('hidden');
+          els.btnShowHint.classList.add('hidden');
+        } else {
+          els.hintBox.classList.add('hidden');
+          els.btnShowHint.classList.remove('hidden');
+        }
+      } else {
+        els.hintSection.classList.add('hidden');
+      }
+
+      // Practice Mode: Instant Rationales
+      if (isPractice && hasAnswered) {
+        els.practiceRationaleBox.classList.remove('hidden');
+        const isRight = userAnswer === q.correctIndex;
+        if (isRight) {
+          els.practiceFeedbackBanner.className = 'p-3.5 rounded-xl mb-4 text-sm font-semibold flex items-center gap-2 bg-emerald-50 border border-emerald-200 text-emerald-800';
+          els.practiceFeedbackBanner.innerHTML = `<span>✓</span><span>Correct! Option ${OPTION_LETTERS[q.correctIndex]} is the right clinical answer.</span>`;
+        } else {
+          els.practiceFeedbackBanner.className = 'p-3.5 rounded-xl mb-4 text-sm font-semibold flex items-center gap-2 bg-rose-50 border border-rose-200 text-rose-800';
+          els.practiceFeedbackBanner.innerHTML = `<span>✕</span><span>Incorrect. You selected ${OPTION_LETTERS[userAnswer]}, but the correct answer is Option ${OPTION_LETTERS[q.correctIndex]}.</span>`;
+        }
+
+        els.practiceRationalesList.innerHTML = q.rationales.map((rat, idx) => {
+          const isCorrectOpt = idx === q.correctIndex;
+          return `
+            <div class="p-3 rounded-xl border ${isCorrectOpt ? 'bg-emerald-50/60 border-emerald-200' : 'bg-slate-50 border-slate-200'}">
+              <span class="font-bold ${isCorrectOpt ? 'text-emerald-800' : 'text-slate-700'}">Option ${OPTION_LETTERS[idx]}:</span>
+              <span class="text-slate-700"> ${rat}</span>
+            </div>
+          `;
+        }).join('');
+      } else {
+        els.practiceRationaleBox.classList.add('hidden');
+      }
+
+      // Prev / Next buttons
+      els.btnPrev.disabled = state.currentIndex === 0;
+      if (state.currentIndex === QUESTIONS.length - 1) {
+        els.btnNextLabel.textContent = 'Finish & Score';
+      } else {
+        els.btnNextLabel.textContent = 'Next Question';
+      }
+    }
+
+    function selectOption(optionIdx) {
+      const q = QUESTIONS[state.currentIndex];
+      // In practice mode, once answered, keep it locked so score reflects first attempt
+      if (state.mode === 'practice' && state.answers[q.id] !== undefined) {
+        return;
+      }
+      state.answers[q.id] = optionIdx;
+      renderQuestion();
+      renderNavigator();
+    }
+
+    function toggleFlag() {
+      const q = QUESTIONS[state.currentIndex];
+      if (state.flagged.has(q.id)) {
+        state.flagged.delete(q.id);
+      } else {
+        state.flagged.add(q.id);
+      }
+      renderQuestion();
+      renderNavigator();
+    }
+
+    function renderNavigator() {
+      els.navFlaggedCount.textContent = `${state.flagged.size} Flagged`;
+      els.navGrid.innerHTML = '';
+
+      QUESTIONS.forEach((q, idx) => {
+        const isCurrent = idx === state.currentIndex;
+        const userAns = state.answers[q.id];
+        const isAnswered = userAns !== undefined;
+        const isFlagged = state.flagged.has(q.id);
+
+        let btnClass = 'bg-slate-100 text-slate-700 border-slate-200 hover:bg-slate-200';
+        if (state.mode === 'practice' && isAnswered) {
+          btnClass = userAns === q.correctIndex
+            ? 'bg-emerald-500 text-white border-emerald-600'
+            : 'bg-rose-500 text-white border-rose-600';
+        } else if (isAnswered) {
+          btnClass = 'bg-brand-600 text-white border-brand-700';
+        }
+
+        if (isFlagged && !isAnswered) {
+          btnClass = 'bg-amber-100 text-amber-900 border-amber-400';
+        }
+
+        const ringClass = isCurrent ? 'ring-2 ring-slate-900 ring-offset-1' : '';
+        const flagDot = isFlagged
+          ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white"></span>'
+          : '';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `relative h-9 rounded-lg border text-xs font-bold transition flex items-center justify-center cursor-pointer ${btnClass} ${ringClass}`;
+        btn.innerHTML = `${q.id}${flagDot}`;
+        btn.addEventListener('click', () => {
+          state.currentIndex = idx;
+          renderQuestion();
+          renderNavigator();
+          // Close mobile drawer if open
+          if (window.innerWidth < 1024) {
+            els.navSidebar.classList.add('hidden');
+          }
+        });
+        els.navGrid.appendChild(btn);
+      });
+    }
+
+    // ==================== RENDER RESULTS & REVIEW ====================
+    function renderResults() {
+      let correctCount = 0;
+      const domainStats = {};
+      DOMAIN_ORDER.forEach(d => {
+        domainStats[d] = { correct: 0, total: 0 };
+      });
+
+      QUESTIONS.forEach(q => {
+        domainStats[q.domain].total++;
+        if (state.answers[q.id] === q.correctIndex) {
+          correctCount++;
+          domainStats[q.domain].correct++;
+        }
+      });
+
+      const percent = Math.round((correctCount / QUESTIONS.length) * 100);
+      const passed = percent >= 70;
+      const elapsedSeconds = Math.max(1, Math.round((state.endTime - state.startTime) / 1000));
+
+      // Header & Metrics
+      els.resultModeLabel.textContent = state.mode === 'practice' ? 'Completed in Practice Mode' : 'Completed in Exam Simulation Mode';
+      if (passed) {
+        els.resultPassBadge.textContent = '✓ Pass Benchmark Achieved (≥ 70%)';
+        els.resultPassBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-emerald-100 text-emerald-800 border border-emerald-200';
+      } else {
+        els.resultPassBadge.textContent = 'Below 70% Reference Benchmark';
+        els.resultPassBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-rose-100 text-rose-800 border border-rose-200';
+      }
+
+      els.metricScore.textContent = `${correctCount} / ${QUESTIONS.length}`;
+      els.metricPercent.textContent = `${percent}%`;
+      els.metricPercent.className = `text-3xl font-extrabold ${passed ? 'text-emerald-600' : 'text-rose-600'}`;
+      els.metricTime.textContent = formatTime(elapsedSeconds);
+      els.metricFlagged.textContent = state.flagged.size;
+
+      // Domain Breakdown Chart
+      els.domainBreakdownContainer.innerHTML = '';
+      DOMAIN_ORDER.forEach(domain => {
+        const stat = domainStats[domain];
+        const dPct = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
+        const barColor = dPct >= 70 ? 'bg-brand-600' : (dPct >= 50 ? 'bg-amber-500' : 'bg-rose-500');
+
+        const row = document.createElement('div');
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+            <span class="font-semibold text-slate-800">${domain}</span>
+            <span class="font-bold text-slate-700">${stat.correct}/${stat.total} <span class="text-slate-500 font-medium">(${dPct}%)</span></span>
+          </div>
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+            <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${dPct}%;"></div>
+          </div>
+        `;
+        els.domainBreakdownContainer.appendChild(row);
+      });
+
+      // Filter Counts
+      const incorrectCount = QUESTIONS.length - correctCount;
+      els.filterIncorrectCount.textContent = incorrectCount;
+      els.filterFlaggedCount.textContent = state.flagged.size;
+
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const filtered = QUESTIONS.filter(q => {
+        const isCorrect = state.answers[q.id] === q.correctIndex;
+        if (state.reviewFilter === 'incorrect') return !isCorrect;
+        if (state.reviewFilter === 'flagged') return state.flagged.has(q.id);
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        els.reviewListContainer.innerHTML = `
+          <div class="text-center py-10 text-slate-500 text-sm bg-slate-50 rounded-xl border border-slate-200">
+            No questions match this filter.
+          </div>
+        `;
+        return;
+      }
+
+      els.reviewListContainer.innerHTML = filtered.map(q => {
+        const userAns = state.answers[q.id];
+        const isCorrect = userAns === q.correctIndex;
+        const isFlagged = state.flagged.has(q.id);
+
+        const statusBadge = isCorrect
+          ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800">✓ Correct</span>'
+          : (userAns === undefined
+              ? '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-slate-200 text-slate-700">Unanswered</span>'
+              : '<span class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-rose-100 text-rose-800">✕ Incorrect</span>');
+
+        const flagBadge = isFlagged
+          ? '<span class="px-2 py-0.5 rounded-md text-xs font-semibold bg-amber-100 text-amber-800">Flagged</span>'
+          : '';
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const isRightOpt = idx === q.correctIndex;
+          const isUserOpt = idx === userAns;
+          let style = 'bg-slate-50 border-slate-200 text-slate-700';
+          let tag = '';
+          if (isRightOpt) {
+            style = 'bg-emerald-50 border-emerald-300 text-emerald-950';
+            tag = '<span class="text-xs font-bold text-emerald-700 ml-2">(Correct Answer)</span>';
+          } else if (isUserOpt && !isRightOpt) {
+            style = 'bg-rose-50 border-rose-300 text-rose-950';
+            tag = '<span class="text-xs font-bold text-rose-700 ml-2">(Your Answer)</span>';
+          }
+          return `
+            <div class="p-3 rounded-xl border text-sm ${style}">
+              <div class="font-semibold mb-1">${OPTION_LETTERS[idx]}. ${opt} ${tag}</div>
+              <div class="text-xs text-slate-600 leading-relaxed">${q.rationales[idx]}</div>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <article class="border border-slate-200 rounded-2xl p-5 sm:p-6 print-break-inside">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md bg-slate-900 text-white text-xs font-bold">Q${q.id}</span>
+                <span class="px-2.5 py-0.5 rounded-md bg-brand-50 text-brand-700 border border-brand-200 text-xs font-semibold">${q.domain}</span>
+                ${flagBadge}
+              </div>
+              ${statusBadge}
+            </div>
+            <h4 class="text-sm sm:text-base font-semibold text-slate-900 mb-4 leading-relaxed">${q.question}</h4>
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    els.btnStartPractice.addEventListener('click', () => startSession('practice'));
+    els.btnStartExam.addEventListener('click', () => startSession('exam'));
+
+    els.btnPrev.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderNavigator();
+      }
+    });
+
+    els.btnNext.addEventListener('click', () => {
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+        renderNavigator();
+      } else {
+        requestSubmitExam();
+      }
+    });
+
+    els.btnFlagQuestion.addEventListener('click', toggleFlag);
+
+    els.btnShowHint.addEventListener('click', () => {
+      const q = QUESTIONS[state.currentIndex];
+      state.hintsShown.add(q.id);
+      renderQuestion();
+    });
+
+    els.btnHeaderSubmit.addEventListener('click', requestSubmitExam);
+    els.btnSidebarSubmit.addEventListener('click', requestSubmitExam);
+
+    els.btnToggleNavMobile.addEventListener('click', () => {
+      els.navSidebar.classList.toggle('hidden');
+    });
+
+    // Modal controls
+    els.modalCancel.addEventListener('click', closeModal);
+    els.modalConfirm.addEventListener('click', () => {
+      const cb = modalConfirmCallback;
+      closeModal();
+      if (cb) cb();
+    });
+
+    // Review filters
+    document.querySelectorAll('.review-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.reviewFilter = btn.dataset.filter;
+        document.querySelectorAll('.review-filter-btn').forEach(b => {
+          b.className = 'review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:text-slate-900 transition';
+        });
+        btn.className = 'review-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-900 shadow-sm transition';
+        renderReviewList();
+      });
+    });
+
+    // Print & Retake
+    els.btnPrintResults.addEventListener('click', () => window.print());
+    els.btnRetakeExam.addEventListener('click', () => {
+      els.viewResults.classList.add('hidden');
+      els.viewStart.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Keyboard Navigation (A-D / 1-4 to select, Left/Right arrows to navigate)
+    document.addEventListener('keydown', (e) => {
+      if (els.viewExam.classList.contains('hidden') || !els.modalOverlay.classList.contains('hidden')) {
+        return;
+      }
+      const key = e.key.toLowerCase();
+      if (key === 'arrowleft' && state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+        renderNavigator();
+      } else if (key === 'arrowright') {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          renderQuestion();
+          renderNavigator();
+        }
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        selectOption(parseInt(key, 10) - 1);
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        selectOption(OPTION_LETTERS.indexOf(key.toUpperCase()));
+      }
+    });
+  </script>
+</body>
+</html>

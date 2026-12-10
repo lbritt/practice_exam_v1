@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NDAEB Level II Dental Assistant Practice Exam — Version 3 (50-Question Authentic Blueprint)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Zero-Dependency, 100% Offline-Ready Clinical UI)
+       ========================================================================== */
+    :root {
+      --navy-950: #0b192c;
+      --navy-900: #0f2544;
+      --navy-800: #163660;
+      --navy-700: #1e4976;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50:  #f0fdfa;
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-400: #94a3b8;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50:  #f8fafc;
+      --emerald-700: #047857;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50:  #ecfdf5;
+      --rose-700: #be123c;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50:  #fff1f2;
+      --amber-700: #b45309;
+      --amber-500: #f59e0b;
+      --amber-100: #fef3c7;
+      --amber-50:  #fffbeb;
+      --indigo-700: #4338ca;
+      --indigo-100: #e0e7ff;
+      --indigo-50:  #eef2ff;
+      --white: #ffffff;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 18px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-sans);
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+    .hidden { display: none !important; }
+
+    /* ==========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--navy-900);
+      color: var(--white);
+      border-bottom: 3px solid var(--teal-500);
+      box-shadow: var(--shadow-sm);
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--teal-500), var(--teal-700));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .brand-text { min-width: 0; }
+    .brand-title {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-sub {
+      margin: 0;
+      font-size: 0.74rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .mode-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(20, 184, 166, 0.18);
+      color: var(--teal-100);
+      border: 1px solid rgba(20, 184, 166, 0.45);
+    }
+    .timer-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-950);
+      border: 1px solid var(--navy-700);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+    .timer-pill.warning {
+      background: #4c0519;
+      border-color: var(--rose-600);
+      color: #fecdd3;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn-primary { background: var(--teal-600); color: var(--white); }
+    .btn-primary:hover:not(:disabled) { background: var(--teal-700); }
+    .btn-navy { background: var(--navy-800); color: var(--white); }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-900); }
+    .btn-outline { background: var(--white); color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-outline:hover:not(:disabled) { background: var(--slate-100); border-color: var(--slate-400); }
+    .btn-danger-outline { background: var(--white); color: var(--rose-700); border-color: #fecdd3; }
+    .btn-danger-outline:hover:not(:disabled) { background: var(--rose-50); border-color: var(--rose-600); }
+    .btn-ghost-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.22);
+      padding: 7px 12px;
+      font-size: 0.8rem;
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.18); }
+
+    /* ==========================================================================
+       MAIN CONTAINER
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 44px;
+      flex: 1;
+    }
+
+    /* ==========================================================================
+       LANDING / START SCREEN
+       ========================================================================== */
+    .landing-wrap {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .resume-banner {
+      margin-bottom: 18px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      background: var(--teal-50);
+      border: 1.5px solid var(--teal-500);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .resume-info h3 {
+      margin: 0 0 2px;
+      font-size: 0.95rem;
+      color: var(--teal-700);
+    }
+    .resume-info p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--slate-700);
+    }
+    .resume-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-md);
+      overflow: hidden;
+    }
+    .hero-header {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 55%, var(--teal-700) 100%);
+      color: var(--white);
+      padding: 34px 36px 30px;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hero-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--teal-100);
+    }
+    .hero-title {
+      margin: 0 0 10px;
+      font-size: 1.72rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      max-width: 780px;
+    }
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+    .stat-box {
+      padding: 18px 14px;
+      text-align: center;
+      border-right: 1px solid var(--slate-200);
+    }
+    .stat-box:last-child { border-right: none; }
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--slate-500);
+      margin-top: 3px;
+    }
+    .blueprint-section {
+      padding: 22px 36px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--slate-500);
+      margin: 0 0 10px;
+    }
+    .pill-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .domain-chip {
+      padding: 6px 11px;
+      border-radius: var(--radius-sm);
+      background: var(--slate-100);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .domain-chip.highlight {
+      background: var(--teal-50);
+      border-color: var(--teal-100);
+      color: var(--teal-700);
+    }
+    .format-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .format-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-100);
+      color: var(--indigo-700);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .mode-section {
+      padding: 26px 36px 30px;
+    }
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 12px;
+    }
+    .mode-card {
+      border: 2px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--white);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .mode-card:hover {
+      border-color: var(--teal-600);
+      box-shadow: var(--shadow-md);
+    }
+    .mode-card.exam-card:hover { border-color: var(--navy-800); }
+    .mode-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+    .mode-tag.study { background: var(--teal-50); color: var(--teal-700); }
+    .mode-tag.exam { background: var(--slate-100); color: var(--navy-900); }
+    .mode-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+      color: var(--navy-900);
+    }
+    .mode-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      font-size: 0.87rem;
+      color: var(--slate-600);
+    }
+    .mode-list li {
+      position: relative;
+      padding-left: 20px;
+      margin-bottom: 7px;
+    }
+    .mode-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      font-weight: 800;
+      color: var(--teal-600);
+    }
+    .mode-card.exam-card .mode-list li::before { color: var(--navy-800); }
+    .kbd-hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: var(--slate-100);
+      border: 1px solid var(--slate-300);
+      border-radius: 4px;
+      color: var(--slate-700);
+    }
+
+    /* ==========================================================================
+       EXAM INTERFACE
+       ========================================================================== */
+    .progress-wrap { margin-bottom: 18px; }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-600);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--slate-200);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-700), var(--teal-500));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 316px;
+      gap: 24px;
+      align-items: start;
+    }
+    .question-card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 28px 32px;
+    }
+    .q-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .q-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .badge-num {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-domain {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--teal-50);
+      color: var(--teal-700);
+      border: 1px solid var(--teal-100);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-topic {
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--indigo-50);
+      color: var(--indigo-700);
+      border: 1px solid var(--indigo-100);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .flag-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: var(--white);
+      color: var(--slate-600);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    .flag-btn:hover, .flag-btn.flagged {
+      background: var(--amber-50);
+      border-color: var(--amber-500);
+      color: var(--amber-700);
+    }
+
+    /* Case Vignette & Extended Matching Banners */
+    .case-banner {
+      margin-bottom: 20px;
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-left: 4px solid var(--navy-700);
+    }
+    .case-banner-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .case-pill {
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--navy-800);
+      color: var(--white);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .case-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .case-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      line-height: 1.55;
+    }
+
+    .matching-banner {
+      margin-bottom: 18px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--indigo-50);
+      border: 1px solid var(--indigo-100);
+      border-left: 4px solid var(--indigo-700);
+      font-size: 0.84rem;
+      color: #312e81;
+    }
+    .matching-banner strong {
+      display: block;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    /* Inline SVG Diagram Box */
+    .diagram-box {
+      margin-bottom: 20px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .diagram-caption {
+      margin-top: 8px;
+      font-size: 0.76rem;
+      color: var(--slate-500);
+      font-weight: 600;
+    }
+
+    /* Question Stem & Options */
+    .q-stem {
+      margin: 0 0 20px;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--slate-900);
+      line-height: 1.55;
+    }
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-800);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--teal-500);
+      background: var(--slate-50);
+    }
+    .option-btn.selected {
+      border-color: var(--navy-700);
+      background: #eff6ff;
+      color: var(--navy-950);
+    }
+    .option-btn.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+      color: #064e3b;
+    }
+    .option-btn.incorrect {
+      border-color: var(--rose-600);
+      background: var(--rose-50);
+      color: #881337;
+    }
+    .option-btn.dimmed {
+      opacity: 0.68;
+      background: var(--slate-50);
+    }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--slate-300);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.selected .opt-letter { background: var(--navy-800); border-color: var(--navy-800); color: var(--white); }
+    .option-btn.correct .opt-letter { background: var(--emerald-600); border-color: var(--emerald-600); color: var(--white); }
+    .option-btn.incorrect .opt-letter { background: var(--rose-600); border-color: var(--rose-600); color: var(--white); }
+    .opt-text { flex: 1; font-size: 0.94rem; padding-top: 2px; }
+    .opt-status { font-size: 0.78rem; font-weight: 700; flex-shrink: 0; padding-top: 3px; }
+    .opt-status.ok { color: var(--emerald-700); }
+    .opt-status.bad { color: var(--rose-700); }
+
+    /* Hint & Study Rationale */
+    .hint-wrap {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--slate-100);
+    }
+    .hint-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--teal-100);
+      background: var(--teal-50);
+      color: var(--teal-700);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .hint-btn:hover { background: var(--teal-100); }
+    .hint-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: var(--amber-50);
+      border: 1px solid var(--amber-100);
+      color: #78350f;
+      font-size: 0.86rem;
+    }
+    .rationale-panel {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+    .rationale-banner {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .rationale-banner.ok { color: var(--emerald-700); }
+    .rationale-banner.bad { color: var(--rose-700); }
+    .rationale-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+      line-height: 1.55;
+    }
+
+    /* Bottom Question Navigation */
+    .q-footer-nav {
+      margin-top: 16px;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-200);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Sidebar Navigator */
+    .nav-sidebar {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      padding: 18px;
+      position: sticky;
+      top: 84px;
+    }
+    .nav-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .nav-head h3 { margin: 0; font-size: 0.9rem; color: var(--navy-900); }
+    .nav-flag-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--amber-50);
+      color: var(--amber-700);
+      border: 1px solid var(--amber-100);
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+    .nav-cell {
+      position: relative;
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-100);
+      color: var(--slate-700);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.12s ease;
+    }
+    .nav-cell:hover { background: var(--slate-200); }
+    .nav-cell.answered { background: var(--navy-700); border-color: var(--navy-800); color: var(--white); }
+    .nav-cell.study-ok { background: var(--emerald-600); border-color: var(--emerald-700); color: var(--white); }
+    .nav-cell.study-bad { background: var(--rose-600); border-color: var(--rose-700); color: var(--white); }
+    .nav-cell.flagged-unans { background: var(--amber-100); border-color: var(--amber-500); color: var(--amber-700); }
+    .nav-cell.current { outline: 2px solid var(--navy-950); outline-offset: 2px; }
+    .nav-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--amber-500);
+      border: 1.5px solid var(--white);
+    }
+    .nav-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-100);
+      font-size: 0.72rem;
+      color: var(--slate-600);
+      margin-bottom: 14px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 6px; }
+    .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+    /* ==========================================================================
+       RESULTS & ANALYTICS DASHBOARD
+       ========================================================================== */
+    .results-wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--slate-200);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .results-header {
+      padding: 26px 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .pass-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+    .pass-pill.pass { background: var(--emerald-100); color: var(--emerald-700); }
+    .pass-pill.review { background: var(--rose-100); color: var(--rose-700); }
+    .results-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+    .domain-card-body, .review-card-body { padding: 24px 28px; }
+    .domain-row { margin-bottom: 14px; }
+    .domain-row:last-child { margin-bottom: 0; }
+    .domain-row-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--slate-800);
+    }
+    .bar-track {
+      height: 11px;
+      background: var(--slate-100);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s ease; }
+    .bar-fill.good { background: var(--teal-600); }
+    .bar-fill.mid { background: var(--amber-500); }
+    .bar-fill.low { background: var(--rose-600); }
+
+    .review-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--slate-200);
+    }
+    .filter-group {
+      display: inline-flex;
+      background: var(--slate-100);
+      padding: 4px;
+      border-radius: var(--radius-md);
+      gap: 4px;
+    }
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .filter-btn.active {
+      background: var(--white);
+      color: var(--navy-900);
+      box-shadow: var(--shadow-sm);
+    }
+    .review-item {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .review-item:last-child { margin-bottom: 0; }
+    .review-ans-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+      font-size: 0.85rem;
+    }
+    .ans-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+    .ans-box.right { background: var(--emerald-50); border-color: #a7f3d0; color: #065f46; }
+    .ans-box.wrong { background: var(--rose-50); border-color: #fecdd3; color: #9f1239; }
+    .review-rationale {
+      font-size: 0.86rem;
+      color: var(--slate-700);
+      background: var(--slate-50);
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--teal-600);
+    }
+
+    /* ==========================================================================
+       MODAL & TOAST
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal-box h3 { margin: 0 0 8px; font-size: 1.1rem; color: var(--navy-900); }
+    .modal-box p { margin: 0 0 20px; font-size: 0.9rem; color: var(--slate-600); }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 70;
+      background: var(--navy-900);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      border-left: 4px solid var(--teal-500);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 16px 20px;
+      font-size: 0.76rem;
+      color: var(--slate-500);
+      border-top: 1px solid var(--slate-200);
+      background: var(--white);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .exam-layout { grid-template-columns: 1fr; }
+      .nav-sidebar { position: static; order: -1; }
+      .nav-sidebar.mobile-collapsed { display: none; }
+      .analytics-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .stat-box:nth-child(2) { border-right: none; }
+      .stat-box:nth-child(1), .stat-box:nth-child(2) { border-bottom: 1px solid var(--slate-200); }
+      .mode-grid { grid-template-columns: 1fr; }
+      .hero-header, .blueprint-section, .mode-section, .question-card, .results-header, .domain-card-body, .review-card-body {
+        padding: 18px;
+      }
+      .review-ans-grid { grid-template-columns: 1fr; }
+      .brand-sub, .mode-pill { display: none; }
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card, .review-item { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP BAR ==================== -->
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2C8.5 2 6 4.5 6 7.5c0 2.1.7 3.8 1.2 5.7.6 2.2 1 5.3 2.1 7.3.5.9 1.3 1.5 2 .5.5-.7.5-2.5.7-3.5.2 1 .2 2.8.7 3.5.7 1 1.5.4 2-.5 1.1-2 1.5-5.1 2.1-7.3.5-1.9 1.2-3.6 1.2-5.7C18 4.5 15.5 2 12 2z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="brand-title">NDAEB Level II Dental Assistant Practice Exam — Version 3</h1>
+          <p class="brand-sub">50-Question Authentic Blueprint • Canadian FDI, IPAC &amp; High-Yield Clinical Focus</p>
+        </div>
+      </div>
+
+      <div id="topbar-exam-controls" class="topbar-controls hidden">
+        <span id="topbar-mode-pill" class="mode-pill">Study Mode</span>
+        <div id="topbar-timer" class="timer-pill hidden" aria-live="polite">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+          </svg>
+          <span id="timer-text">60:00</span>
+        </div>
+        <button id="btn-toggle-grid" type="button" class="btn btn-ghost-dark">Grid</button>
+        <button id="btn-topbar-submit" type="button" class="btn btn-primary" style="padding:7px 14px; font-size:0.8rem;">Submit Exam</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+
+    <!-- VIEW 1: START SCREEN -->
+    <section id="view-landing" class="landing-wrap">
+      <!-- Saved Session Resume Banner -->
+      <div id="resume-banner" class="resume-banner hidden">
+        <div class="resume-info">
+          <h3>Saved Exam Session Found</h3>
+          <p id="resume-summary">You have an in-progress session saved in this browser.</p>
+        </div>
+        <div class="resume-actions">
+          <button id="btn-resume-session" type="button" class="btn btn-primary" style="padding:8px 14px;">Resume Session</button>
+          <button id="btn-clear-session" type="button" class="btn btn-danger-outline" style="padding:8px 14px;">Reset Saved Data</button>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-header">
+          <div class="hero-badges">
+            <span class="hero-badge">50 Questions</span>
+            <span class="hero-badge">7 Official NDAEB Domains</span>
+            <span class="hero-badge">High-Yield Focus: Brushing, Flossing, Eruption, Endo Files</span>
+            <span class="hero-badge">70% Pass Benchmark</span>
+          </div>
+          <h2 class="hero-title">NDAEB Level II Dental Assistant Practice Exam — Version 3</h2>
+          <p class="hero-desc">
+            A 50-question Canadian certification simulation built to official NDAEB standards (FDI ISO 3950 notation, Health Canada Safety Code 30, IPAC Canada). Includes 3 five-option extended matching sets, 4 cross-domain case vignettes with clinical red herrings, and 2 custom inline SVG clinical diagrams.
+          </p>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-num">50</div>
+            <div class="stat-label">Clinical Questions</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">7</div>
+            <div class="stat-label">Official NDAEB Domains</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">60 min</div>
+            <div class="stat-label">Exam Mode Timer</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">35 / 50</div>
+            <div class="stat-label">70% Pass Benchmark</div>
+          </div>
+        </div>
+
+        <div class="blueprint-section">
+          <p class="section-kicker">High-Yield Focus Topics Included in Version 3</p>
+          <div class="pill-grid">
+            <span class="domain-chip highlight">Brushing Techniques (6 Qs)</span>
+            <span class="domain-chip highlight">Flossing Types (5 Qs)</span>
+            <span class="domain-chip highlight">Flossing Techniques (5 Qs)</span>
+            <span class="domain-chip highlight">Eruption Dates &amp; FDI (7 Qs)</span>
+            <span class="domain-chip highlight">Endodontic Files &amp; Instruments (7 Qs)</span>
+            <span class="domain-chip">Core NDAEB Clinical, IPAC &amp; Law (20 Qs)</span>
+          </div>
+          <div class="format-row">
+            <span class="format-chip">3 Extended Matching Sets (A–E)</span>
+            <span class="format-chip">4 Cross-Domain Case Vignettes</span>
+            <span class="format-chip">Inline SVG: Endo File Morphology</span>
+            <span class="format-chip">Inline SVG: Canadian FDI Mixed Dentition Map</span>
+          </div>
+        </div>
+
+        <div class="mode-section">
+          <p class="section-kicker">Select Your Testing Mode</p>
+          <div class="mode-grid">
+            <div class="mode-card">
+              <div>
+                <span class="mode-tag study">Interactive Learning</span>
+                <h3>Study Mode</h3>
+                <ul class="mode-list">
+                  <li>Instant feedback immediately after selecting an answer</li>
+                  <li>Toggleable <strong>Clinical Hint</strong> button for guidance</li>
+                  <li>Detailed Canadian clinical rationales after every item</li>
+                  <li>Untimed &amp; auto-saved locally so you can resume anytime</li>
+                </ul>
+              </div>
+              <button id="btn-start-study" type="button" class="btn btn-primary" style="width:100%;">Start Study Mode</button>
+            </div>
+
+            <div class="mode-card exam-card">
+              <div>
+                <span class="mode-tag exam">Realistic Certification</span>
+                <h3>Exam Simulation Mode</h3>
+                <ul class="mode-list">
+                  <li><strong>60-minute countdown timer</strong> (1.2 min/question NDAEB pace)</li>
+                  <li>Rationales and hints hidden until final exam submission</li>
+                  <li>Flag questions for review &amp; jump freely across Q1–Q50</li>
+                  <li>Full 7-Domain + High-Yield Topic analytics at the end</li>
+                </ul>
+              </div>
+              <button id="btn-start-exam" type="button" class="btn btn-navy" style="width:100%;">Start Exam Simulation</button>
+            </div>
+          </div>
+
+          <p class="kbd-hint">
+            Keyboard shortcuts: <kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer &nbsp;•&nbsp; <kbd>←</kbd> / <kbd>→</kbd> to navigate
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: EXAM INTERFACE -->
+    <section id="view-exam" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">Question 1 of 50</span>
+          <span id="answered-label">0 / 50 Answered</span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 2%;"></div>
+        </div>
+      </div>
+
+      <div class="exam-layout">
+        <!-- Main Question Column -->
+        <div>
+          <div class="question-card">
+            <div class="q-meta-bar">
+              <div class="q-badges">
+                <span id="q-num-badge" class="badge-num">Q1</span>
+                <span id="q-domain-badge" class="badge-domain">Domain</span>
+                <span id="q-topic-badge" class="badge-topic">Topic</span>
+              </div>
+              <button id="btn-flag" type="button" class="flag-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M4 21V4h12l-2 5 2 5H4"/>
+                </svg>
+                <span id="flag-label">Flag for Review</span>
+              </button>
+            </div>
+
+            <!-- Case Vignette Banner -->
+            <div id="case-banner" class="case-banner hidden">
+              <div class="case-banner-head">
+                <span id="case-pill" class="case-pill">Case Vignette</span>
+                <span id="case-title" class="case-title">Title</span>
+              </div>
+              <p id="case-text" class="case-text"></p>
+            </div>
+
+            <!-- Extended Matching Banner -->
+            <div id="matching-banner" class="matching-banner hidden">
+              <strong id="matching-title">Extended Matching Set (Options A–E)</strong>
+              <span id="matching-text"></span>
+            </div>
+
+            <!-- Inline SVG Diagram Container -->
+            <div id="diagram-container" class="diagram-box hidden"></div>
+
+            <!-- Question Stem -->
+            <h2 id="q-stem" class="q-stem"></h2>
+
+            <!-- Options -->
+            <div id="options-list" class="options-list" role="radiogroup" aria-label="Answer choices"></div>
+
+            <!-- Study Mode Hint -->
+            <div id="hint-wrap" class="hint-wrap hidden">
+              <button id="btn-hint" type="button" class="hint-btn">Show Clinical Hint</button>
+              <div id="hint-box" class="hint-box hidden">
+                <strong>Clinical Hint:</strong> <span id="hint-text"></span>
+              </div>
+            </div>
+
+            <!-- Study Mode Instant Rationale -->
+            <div id="rationale-panel" class="rationale-panel hidden">
+              <div id="rationale-banner" class="rationale-banner"></div>
+              <p id="rationale-text" class="rationale-text"></p>
+            </div>
+          </div>
+
+          <div class="q-footer-nav">
+            <button id="btn-prev" type="button" class="btn btn-outline">← Previous</button>
+            <span style="font-size:0.78rem; color:var(--slate-500);">Use ← / → keys</span>
+            <button id="btn-next" type="button" class="btn btn-primary">Next Question →</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Question Navigator -->
+        <aside id="nav-sidebar" class="nav-sidebar mobile-collapsed">
+          <div class="nav-head">
+            <h3>Question Navigator (1–50)</h3>
+            <span id="nav-flagged-pill" class="nav-flag-pill">0 Flagged</span>
+          </div>
+          <div id="nav-grid" class="nav-grid"></div>
+          <div class="nav-legend">
+            <div class="legend-item"><span class="swatch" style="background:var(--slate-100); border:1px solid var(--slate-300);"></span> Unanswered</div>
+            <div class="legend-item"><span class="swatch" style="background:var(--navy-700);"></span> Answered</div>
+            <div class="legend-item"><span class="swatch" style="background:var(--amber-100); border:1px solid var(--amber-500);"></span> Flagged</div>
+            <div class="legend-item"><span class="swatch" style="background:var(--emerald-600);"></span> / <span class="swatch" style="background:var(--rose-600);"></span> Graded</div>
+          </div>
+          <button id="btn-sidebar-submit" type="button" class="btn btn-navy" style="width:100%;">Finish &amp; Score Exam</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 3: RESULTS & ANALYTICS DASHBOARD -->
+    <section id="view-results" class="results-wrap hidden">
+      <div class="card">
+        <div class="results-header">
+          <div>
+            <span id="res-pass-pill" class="pass-pill pass">Pass Benchmark</span>
+            <h2 style="margin:0 0 4px; font-size:1.58rem; color:var(--navy-900);">Exam Results &amp; Clinical Review</h2>
+            <p id="res-sub" style="margin:0; font-size:0.86rem; color:var(--slate-600);">Reference pass benchmark: 70% (35/50)</p>
+          </div>
+          <div class="results-actions no-print">
+            <button id="btn-copy-summary" type="button" class="btn btn-outline">Copy Score Summary</button>
+            <button id="btn-print" type="button" class="btn btn-outline">Print / PDF</button>
+            <button id="btn-retake" type="button" class="btn btn-primary">Retake Exam</button>
+            <button id="btn-home" type="button" class="btn btn-navy">Home</button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div id="res-score" class="stat-num">0 / 50</div>
+            <div class="stat-label">Raw Score</div>
+          </div>
+          <div class="stat-box">
+            <div id="res-percent" class="stat-num">0%</div>
+            <div class="stat-label">Percentage</div>
+          </div>
+          <div class="stat-box">
+            <div id="res-time" class="stat-num">00:00</div>
+            <div class="stat-label">Time Elapsed</div>
+          </div>
+          <div class="stat-box">
+            <div id="res-flagged" class="stat-num">0</div>
+            <div class="stat-label">Flagged Items</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dual Visual Bar-Chart Breakdowns -->
+      <div class="analytics-grid">
+        <div class="card">
+          <div class="domain-card-body">
+            <h3 style="margin:0 0 4px; font-size:1rem; color:var(--navy-900);">Official NDAEB 7-Domain Breakdown</h3>
+            <p style="margin:0 0 16px; font-size:0.78rem; color:var(--slate-500);">Teal ≥ 70% • Amber 50–69% • Rose &lt; 50%</p>
+            <div id="domain-bars"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="domain-card-body">
+            <h3 style="margin:0 0 4px; font-size:1rem; color:var(--navy-900);">High-Yield Focus Topic Breakdown</h3>
+            <p style="margin:0 0 16px; font-size:0.78rem; color:var(--slate-500);">Targeted mastery across Version 3 focus areas</p>
+            <div id="topic-bars"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Question Review -->
+      <div class="card">
+        <div class="review-card-body">
+          <div class="review-toolbar">
+            <div>
+              <h3 style="margin:0 0 2px; font-size:1.05rem; color:var(--navy-900);">Question-by-Question Review</h3>
+              <p style="margin:0; font-size:0.8rem; color:var(--slate-500);">Compare your answer, correct answer, and full Canadian clinical rationale.</p>
+            </div>
+            <div class="filter-group no-print">
+              <button data-filter="all" class="filter-btn active">All (50)</button>
+              <button data-filter="incorrect" class="filter-btn">Incorrect Only (<span id="cnt-incorrect">0</span>)</button>
+              <button data-filter="flagged" class="filter-btn">Flagged Only (<span id="cnt-flagged">0</span>)</button>
+            </div>
+          </div>
+          <div id="review-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== CUSTOM MODAL ==================== -->
+  <div id="modal-overlay" class="modal-overlay hidden no-print" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3 id="modal-title">Confirm Action</h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button id="modal-cancel" type="button" class="btn btn-outline">Cancel</button>
+        <button id="modal-confirm" type="button" class="btn btn-primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <footer class="footer no-print">
+    NDAEB Level II Dental Assistant Practice Exam — Version 3 (50-Question Authentic Blueprint) • 100% Offline HTML • Canadian FDI &amp; IPAC Standards
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'ndaeb_v3_exam_session_v1';
+
+      /* ======================================================================
+         INLINE SVG DIAGRAMS (1: Endodontic Files, 2: Canadian FDI Mixed Map)
+         ====================================================================== */
+      const SVG_DIAGRAMS = {
+        endoFiles: `
+          <svg viewBox="0 0 640 270" width="600" height="253" role="img" aria-label="Comparison of four endodontic instruments labeled A, B, C, and D">
+            <rect x="0" y="0" width="640" height="270" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="320" y="24" text-anchor="middle" fill="#0f2544" font-size="13" font-weight="800">ENDODONTIC INSTRUMENT MORPHOLOGY (MAGNIFIED WORKING ENDS)</text>
+
+            <!-- Instrument A: Barbed Broach (protruding barbs) -->
+            <g transform="translate(28, 42)">
+              <rect x="0" y="0" width="132" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <circle cx="24" cy="24" r="14" fill="#0f2544"/>
+              <text x="24" y="29" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">A</text>
+              <!-- Handle -->
+              <rect x="56" y="16" width="20" height="36" rx="4" fill="#0d9488"/>
+              <!-- Tapered Shaft -->
+              <polygon points="63,52 69,52 67,186 65,186" fill="#475569"/>
+              <!-- Protruding Barbs -->
+              <path d="M64,72 L53,63 M68,82 L79,73 M64,96 L53,87 M68,108 L79,99 M64,122 L54,114 M68,134 L78,126 M64,148 L55,141 M68,160 L77,153 M65,172 L57,166"
+                    stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+              <text x="66" y="200" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">Protruding Barbs</text>
+            </g>
+
+            <!-- Instrument B: K-Type File (tight twisted flutes) -->
+            <g transform="translate(178, 42)">
+              <rect x="0" y="0" width="132" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <circle cx="24" cy="24" r="14" fill="#0f2544"/>
+              <text x="24" y="29" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">B</text>
+              <!-- Handle -->
+              <rect x="56" y="16" width="20" height="36" rx="4" fill="#eab308"/>
+              <!-- Shaft -->
+              <polygon points="61,52 71,52 67,186 65,186" fill="#94a3b8" stroke="#334155" stroke-width="1.4"/>
+              <!-- Tight Twisted Flutes -->
+              <path d="M61,62 L71,67 M61,72 L71,77 M62,82 L70,87 M62,92 L70,97 M62,102 L70,107 M63,112 L69,117 M63,122 L69,127 M63,132 L69,137 M64,142 L68,147 M64,152 L68,157 M64,162 L68,167 M65,172 L67,177"
+                    stroke="#0f172a" stroke-width="1.8" stroke-linecap="round"/>
+              <text x="66" y="200" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">Tight Twisted Flutes</text>
+            </g>
+
+            <!-- Instrument C: Hedstrom File (angled stacked cones) -->
+            <g transform="translate(328, 42)">
+              <rect x="0" y="0" width="132" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <circle cx="24" cy="24" r="14" fill="#0f2544"/>
+              <text x="24" y="29" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">C</text>
+              <!-- Handle -->
+              <rect x="56" y="16" width="20" height="36" rx="4" fill="#e11d48"/>
+              <!-- Stacked Cones -->
+              <polygon points="58,68 74,68 66,52" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="58,86 74,86 66,68" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="59,104 73,104 66,86" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="60,122 72,122 66,104" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="61,140 71,140 66,122" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="62,158 70,158 66,140" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="63,176 69,176 66,158" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+              <polygon points="65,188 67,188 66,176" fill="#0f172a"/>
+              <text x="66" y="200" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">Stacked Cones</text>
+            </g>
+
+            <!-- Instrument D: Lentulo Spiral (open rotary wire spiral) -->
+            <g transform="translate(478, 42)">
+              <rect x="0" y="0" width="132" height="206" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+              <circle cx="24" cy="24" r="14" fill="#0f2544"/>
+              <text x="24" y="29" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="800">D</text>
+              <!-- Latch-type Rotary Shank -->
+              <rect x="61" y="16" width="10" height="36" rx="2" fill="#64748b"/>
+              <line x1="61" y1="26" x2="71" y2="26" stroke="#ffffff" stroke-width="2"/>
+              <!-- Open Spiral Wire -->
+              <path d="M66,52 C78,60 54,70 66,78 C78,86 54,96 66,104 C77,112 55,122 66,130 C76,138 56,148 66,156 C74,164 58,172 66,184"
+                    fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+              <text x="66" y="200" text-anchor="middle" fill="#475569" font-size="10.5" font-weight="600">Open Wire Spiral</text>
+            </g>
+          </svg>
+          <div class="diagram-caption">Figure 1 — Endodontic Instruments A, B, C, and D (Use for Questions 24–27)</div>
+        `,
+        fdiMap: `
+          <svg viewBox="0 0 640 245" width="600" height="230" role="img" aria-label="Canadian FDI Mixed Dentition Quadrant Map showing Permanent Quadrants 1-4 and Primary Quadrants 5-8">
+            <rect x="0" y="0" width="640" height="245" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+            <text x="320" y="22" text-anchor="middle" fill="#0f2544" font-size="12.5" font-weight="800">CANADIAN FDI (ISO 3950) MIXED DENTITION QUADRANT MAP</text>
+
+            <!-- Patient Orientation Labels -->
+            <text x="16" y="128" fill="#64748b" font-size="10.5" font-weight="700">PATIENT RIGHT</text>
+            <text x="624" y="128" text-anchor="end" fill="#64748b" font-size="10.5" font-weight="700">PATIENT LEFT</text>
+
+            <!-- Crosshairs -->
+            <line x1="320" y1="36" x2="320" y2="224" stroke="#0f2544" stroke-width="2.2"/>
+            <line x1="95" y1="130" x2="545" y2="130" stroke="#0f2544" stroke-width="2.2"/>
+
+            <!-- Quadrant 1 (UR Permanent) & Quadrant 5 (UR Primary) -->
+            <rect x="102" y="42" width="208" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="206" y="56" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">QUADRANT 1 — PERMANENT UR</text>
+            <text x="206" y="71" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">18 17 16 15 14 13 12 11</text>
+
+            <rect x="148" y="84" width="162" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+            <text x="229" y="98" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">QUADRANT 5 — PRIMARY UR</text>
+            <text x="229" y="113" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" font-family="monospace">55  54  53  52  51</text>
+
+            <!-- Quadrant 2 (UL Permanent) & Quadrant 6 (UL Primary) -->
+            <rect x="330" y="42" width="208" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="434" y="56" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">QUADRANT 2 — PERMANENT UL</text>
+            <text x="434" y="71" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">21 22 23 24 25 26 27 28</text>
+
+            <rect x="330" y="84" width="162" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+            <text x="411" y="98" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">QUADRANT 6 — PRIMARY UL</text>
+            <text x="411" y="113" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" font-family="monospace">61  62  63  64  65</text>
+
+            <!-- Quadrant 8 (LR Primary) & Quadrant 4 (LR Permanent) -->
+            <rect x="148" y="140" width="162" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+            <text x="229" y="154" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">QUADRANT 8 — PRIMARY LR</text>
+            <text x="229" y="169" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" font-family="monospace">85  84  83  82  81</text>
+
+            <rect x="102" y="182" width="208" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="206" y="196" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">QUADRANT 4 — PERMANENT LR</text>
+            <text x="206" y="211" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">48 47 46 45 44 43 42 41</text>
+
+            <!-- Quadrant 7 (LL Primary) & Quadrant 3 (LL Permanent) -->
+            <rect x="330" y="140" width="162" height="36" rx="6" fill="#f0fdfa" stroke="#99f6e4"/>
+            <text x="411" y="154" text-anchor="middle" fill="#0f766e" font-size="10" font-weight="700">QUADRANT 7 — PRIMARY LL</text>
+            <text x="411" y="169" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" font-family="monospace">71  72  73  74  75</text>
+
+            <rect x="330" y="182" width="208" height="36" rx="6" fill="#eff6ff" stroke="#bfdbfe"/>
+            <text x="434" y="196" text-anchor="middle" fill="#1e3a8a" font-size="10" font-weight="700">QUADRANT 3 — PERMANENT LL</text>
+            <text x="434" y="211" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700" font-family="monospace">31 32 33 34 35 36 37 38</text>
+          </svg>
+          <div class="diagram-caption">Figure 2 — Canadian FDI (ISO 3950) Permanent &amp; Primary Dentition Reference Map</div>
+        `
+      };
+
+      /* ======================================================================
+         CASE VIGNETTES & EXTENDED MATCHING SETS
+         ====================================================================== */
+      const CASES = {
+        c1: {
+          pill: 'Case Vignette 1 (Q12–Q14)',
+          title: 'Adult Recall & Interdental Home Care Instruction',
+          text: "A 68-year-old patient with rheumatoid arthritis in both hands and a history of well-controlled hypertension presents for a routine preventive recall appointment. The dental assistant reviews interdental home care techniques and demonstrates proper flossing mechanics."
+        },
+        c2: {
+          pill: 'Case Vignette 2 (Q22, Q23 & Q31)',
+          title: 'Pediatric Mixed Dentition Recall & Sealant Evaluation',
+          text: "An 11-year-old patient with a documented penicillin allergy arrives for a 6-month recall examination and pit-and-fissure sealant evaluation. Intraoral examination reveals a retained primary tooth 63 and newly erupted permanent second molars."
+        },
+        c3: {
+          pill: 'Case Vignette 3 (Q28–Q30)',
+          title: 'Root Canal Therapy on Mandibular First Molar (Tooth 46)',
+          text: "A 52-year-old patient with well-controlled hypothyroidism presents for endodontic therapy on tooth 46. The dentist prepares to flare the coronal orifice, establish working length in the mesial canals, and obturate using lateral condensation of gutta-percha."
+        },
+        c4: {
+          pill: 'Case Vignette 4 (Q46–Q48)',
+          title: 'Restorative Appointment & Chairside Medical Emergency',
+          text: "A 28-year-old anxious patient with mild seasonal allergies is seated for a Class II (DO) composite resin restoration on tooth 26. Immediately after receiving local anesthetic, the patient reports feeling lightheaded, warm, and nauseated, with pale clammy skin."
+        }
+      };
+
+      const MATCHING = {
+        m1: {
+          title: 'Extended Matching Set 1 — Brushing Techniques (Q1–Q4)',
+          text: 'Select the toothbrushing technique (A–E) that best matches each clinical scenario. Each option may be used once, more than once, or not at all.'
+        },
+        m2: {
+          title: 'Extended Matching Set 2 — Interdental Aids & Flossing Types (Q7–Q10)',
+          text: 'Select the interdental aid or floss type (A–E) most appropriate for each patient presentation. Each option may be used once, more than once, or not at all.'
+        },
+        m3: {
+          title: 'Extended Matching Set 3 — Endodontic Instruments (Q24–Q27)',
+          text: 'Reference Figure 1 above and match each clinical description to the correct endodontic instrument (A–E). Each option may be used once, more than once, or not at all.'
+        }
+      };
+
+      /* ======================================================================
+         OFFICIAL NDAEB 7 DOMAINS & HIGH-YIELD FOCUS TOPICS
+         ====================================================================== */
+      const DOMAINS = [
+        'Ethical & Legal Practice',
+        'Dental Sciences',
+        'Clinical Support / IPAC',
+        'Patient Records',
+        'Patient Care Procedures',
+        'Practice Management',
+        'Preventive Procedures'
+      ];
+
+      const TOPICS = [
+        'Brushing Techniques',
+        'Flossing Types',
+        'Flossing Techniques',
+        'Eruption Dates & FDI',
+        'Endodontic Files',
+        'Core Clinical & IPAC'
+      ];
+
+      /* ======================================================================
+         COMPLETE 50-QUESTION AUTHENTIC NDAEB LEVEL II QUESTION BANK (V3)
+         ====================================================================== */
+      const QUESTIONS = [
+        // ==================== SECTION A: BRUSHING TECHNIQUES (Q1–Q6) ====================
+        {
+          id: 1,
+          domain: 'Preventive Procedures',
+          topic: 'Brushing Techniques',
+          matchingId: 'm1',
+          question: "A patient with localized gingivitis and 3–4 mm periodontal pockets requires subgingival biofilm removal with soft bristles angled 45° apically into the gingival sulcus, using short vibratory strokes followed by an occlusal roll.",
+          options: ["Modified Bass", "Modified Stillman", "Charters", "Fones", "Horizontal Scrubbing"],
+          correctIndex: 0,
+          hint: "This is the gold-standard sulcular brushing technique for gingivitis and periodontal disease.",
+          rationale: "Correct: A (Modified Bass). The Modified Bass method places soft bristles at a 45° angle toward the apex directly into the gingival sulcus to disrupt subgingival biofilm, followed by a gentle sweeping roll toward the occlusal/incisal surface."
+        },
+        {
+          id: 2,
+          domain: 'Preventive Procedures',
+          topic: 'Brushing Techniques',
+          matchingId: 'm1',
+          question: "A 5-year-old child with limited manual dexterity needs an easy-to-learn brushing method using large circular motions over closed teeth.",
+          options: ["Modified Bass", "Modified Stillman", "Charters", "Fones", "Horizontal Scrubbing"],
+          correctIndex: 3,
+          hint: "This circular technique is specifically taught to young children because it requires minimal fine motor control.",
+          rationale: "Correct: D (Fones). The Fones (circular) technique uses broad, sweeping circular strokes over closed teeth and is ideal for young children developing manual dexterity."
+        },
+        {
+          id: 3,
+          domain: 'Preventive Procedures',
+          topic: 'Brushing Techniques',
+          matchingId: 'm1',
+          question: "An adolescent with fixed orthodontic brackets and archwires (or a patient with a fixed partial denture / healing periodontal surgery) needs bristles angled 45° toward the occlusal/incisal surface to clean around appliances.",
+          options: ["Modified Bass", "Modified Stillman", "Charters", "Fones", "Horizontal Scrubbing"],
+          correctIndex: 2,
+          hint: "Unlike Bass and Stillman, this method points the bristle tips AWAY from the gingiva (toward the occlusal/incisal).",
+          rationale: "Correct: C (Charters). The Charters technique angles bristles 45° toward the occlusal/incisal surface with gentle vibratory strokes, effectively cleaning around orthodontic brackets, pontics, and healing surgical sites."
+        },
+        {
+          id: 4,
+          domain: 'Preventive Procedures',
+          topic: 'Brushing Techniques',
+          matchingId: 'm1',
+          question: "An adult patient with generalized gingival recession and cervical sensitivity needs bristles placed partly on the attached gingiva and partly on the cervical tooth surface at 45° apically, vibrating and sweeping occlusally without entering the sulcus.",
+          options: ["Modified Bass", "Modified Stillman", "Charters", "Fones", "Horizontal Scrubbing"],
+          correctIndex: 1,
+          hint: "This technique massages the gingiva and cleans cervical areas while avoiding direct bristle insertion into a receded sulcus.",
+          rationale: "Correct: B (Modified Stillman). The Modified Stillman method positions bristles partly on the gingiva and partly on the cervical enamel at a 45° apical angle, using gentle vibration and an occlusal sweep without entering the gingival sulcus—ideal for gingival recession."
+        },
+        {
+          id: 5,
+          domain: 'Preventive Procedures',
+          topic: 'Brushing Techniques',
+          question: "A patient using an oscillating-rotating electric toothbrush asks the dental assistant how to move the brush head for best results. What is the correct instruction?",
+          options: [
+            "Scrub briskly back and forth across three teeth at a time",
+            "Hold the bristles gently against each tooth surface for a few seconds and guide slowly along the gingival margin without scrubbing",
+            "Apply firm heavy pressure until the bristles flatten completely against the enamel",
+            "Use rapid vertical up-and-down strokes only on the occlusal surfaces"
+          ],
+          correctIndex: 1,
+          hint: "Let the powered brush head do the mechanical work rather than manually scrubbing.",
+          rationale: "Correct: B. Powered oscillating-rotating toothbrushes should be held gently against each tooth surface for 2–3 seconds and guided slowly along the gingival margin without manual scrubbing or excessive pressure, which can cause recession and abrasion."
+        },
+        {
+          id: 6,
+          domain: 'Preventive Procedures',
+          topic: 'Brushing Techniques',
+          question: "All of the following are clinical consequences of aggressive horizontal scrubbing with a hard-bristled toothbrush EXCEPT:",
+          options: [
+            "Gingival recession",
+            "Cervical abrasion (wedge-shaped notching)",
+            "Dentin hypersensitivity",
+            "Increased enamel remineralization"
+          ],
+          correctIndex: 3,
+          hint: "Identify the option that describes a beneficial biological process rather than mechanical tooth/tissue trauma.",
+          rationale: "Correct: D (this is the EXCEPTION). Aggressive horizontal scrubbing with hard bristles causes gingival recession, cervical abrasion/notching, and dentin hypersensitivity—it never increases enamel remineralization."
+        },
+
+        // ==================== SECTION B: FLOSSING TYPES (Q7–Q11) ====================
+        {
+          id: 7,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Types',
+          matchingId: 'm2',
+          question: "A patient has a 3-unit fixed partial denture replacing tooth 25 and needs a single-piece interdental aid with a stiffened end and a spongy midsection to clean beneath the pontic.",
+          options: ["Unwaxed nylon floss", "PTFE (monofilament) floss", "Dental tape", "Tufted floss (Superfloss)", "Interdental brush"],
+          correctIndex: 3,
+          hint: "This pre-cut specialty floss combines a built-in threader, a fuzzy sponge section, and regular floss.",
+          rationale: "Correct: D (Tufted floss / Superfloss). Tufted floss features a stiffened threader end to pass under a fixed bridge pontic or orthodontic archwire, plus a spongy midsection to sweep plaque from the underside of the pontic."
+        },
+        {
+          id: 8,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Types',
+          matchingId: 'm2',
+          question: "A patient has extremely tight interproximal contacts and rough amalgam overhangs that repeatedly shred standard nylon floss.",
+          options: ["Unwaxed nylon floss", "PTFE (monofilament) floss", "Dental tape", "Tufted floss (Superfloss)", "Interdental brush"],
+          correctIndex: 1,
+          hint: "Made from a smooth, shred-resistant single strand of polytetrafluoroethylene (similar to Teflon).",
+          rationale: "Correct: B (PTFE / monofilament floss). Monofilament PTFE floss glides easily through very tight contacts and resists shredding against rough restoration margins or calculus."
+        },
+        {
+          id: 9,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Types',
+          matchingId: 'm2',
+          question: "A patient has wide diastemas and broad, flat interproximal surfaces without gingival recession and prefers a wider, ribbon-like floss.",
+          options: ["Unwaxed nylon floss", "PTFE (monofilament) floss", "Dental tape", "Tufted floss (Superfloss)", "Interdental brush"],
+          correctIndex: 2,
+          hint: "Think of a flat, broad ribbon format designed for wider interproximal spaces.",
+          rationale: "Correct: C (Dental tape). Dental tape is broader and flatter than standard floss, making it well suited for patients with wider interproximal spaces or diastemas and broad tooth surfaces."
+        },
+        {
+          id: 10,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Types',
+          matchingId: 'm2',
+          question: "A periodontal maintenance patient has wide Type III gingival embrasures and exposed concave root surfaces on teeth 36 and 37.",
+          options: ["Unwaxed nylon floss", "PTFE (monofilament) floss", "Dental tape", "Tufted floss (Superfloss)", "Interdental brush"],
+          correctIndex: 4,
+          hint: "Floss bridges over root concavities; a small bristle-covered wire brush adapts directly into wide embrasures and concavities.",
+          rationale: "Correct: E (Interdental brush). Interdental (proxabrush) brushes are the most effective aid for wide Type II/III embrasures, furcations, and concave root surfaces where standard floss cannot adapt."
+        },
+        {
+          id: 11,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Types',
+          question: "What is a notable clinical characteristic of unwaxed nylon floss compared to waxed floss?",
+          options: [
+            "It cannot pass through normal interproximal contacts",
+            "Its fibers splay out to cover more tooth surface and produce a squeaking sound on clean enamel, though it frays more easily on rough restorations",
+            "It is coated in fluoride varnish to remineralize root caries",
+            "It is made from a single non-fraying monofilament strand"
+          ],
+          correctIndex: 1,
+          hint: "Consider how multi-filament unwaxed nylon behaves when adapted tightly against a clean tooth surface versus a rough margin.",
+          rationale: "Correct: B. Unwaxed nylon floss consists of twisted filaments that spread/splay over the tooth surface for effective biofilm removal and often 'squeak' on clean enamel, though they shred more easily on calculus or overhangs."
+        },
+
+        // ==================== SECTION C: FLOSSING TECHNIQUES (Q12–Q16) ====================
+        {
+          id: 12,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Techniques',
+          caseId: 'c1',
+          question: "Which flossing method is best suited for this patient given their limited manual dexterity from rheumatoid arthritis?",
+          options: [
+            "Standard spool method using only the pinky fingers",
+            "Loop (circle) method or a long-handled floss holder/aid",
+            "Snapping unwaxed floss rapidly between contacts",
+            "Avoiding all interdental cleaning permanently"
+          ],
+          correctIndex: 1,
+          hint: "Focus on the rheumatoid arthritis in both hands (the controlled hypertension is a clinical red herring).",
+          rationale: "Correct: B. Patients with rheumatoid arthritis or limited manual dexterity benefit most from the loop (circle) method or a floss holder/floss aid, which eliminates the need to tightly wrap and manipulate loose floss around fingers."
+        },
+        {
+          id: 13,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Techniques',
+          caseId: 'c1',
+          question: "When demonstrating the standard spool flossing method to an adult with normal dexterity, how much floss should be dispensed and around which fingers is it primarily anchored?",
+          options: [
+            "Approximately 15 cm (6 inches), anchored around the thumbs",
+            "Approximately 45 cm (18 inches), wrapped lightly around the middle fingers and guided by the thumbs and index fingers",
+            "Approximately 90 cm (36 inches), wrapped tightly around the index fingers",
+            "Approximately 25 cm (10 inches), anchored around the ring fingers"
+          ],
+          correctIndex: 1,
+          hint: "Remember the classic 18-inch (45 cm) rule and which fingers hold the spool versus which fingers steer.",
+          rationale: "Correct: B. The standard spool method uses approximately 45 cm (18 inches) of floss, wrapped loosely around the middle fingers (leaving 2–3 cm taut between them) while the thumbs and index fingers guide the floss."
+        },
+        {
+          id: 14,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Techniques',
+          caseId: 'c1',
+          question: "While flossing between teeth 14 and 15, how should the patient pass the floss through the contact area and adapt it to the tooth?",
+          options: [
+            "Snap the floss straight down through the contact and pull horizontally back and forth",
+            "Use a gentle back-and-forth seesaw motion to pass the contact without snapping, then curve the floss into a C-shape hugging the mesial and distal surfaces",
+            "Force the floss apically with vertical pressure until the gingiva blanches",
+            "Keep the floss straight like a bowstring without curving against the tooth"
+          ],
+          correctIndex: 1,
+          hint: "Preventing gingival trauma at the contact point and maximizing surface adaptation are the two key steps.",
+          rationale: "Correct: B. Floss must be eased through the contact with a controlled back-and-forth seesaw motion to avoid snapping onto the interdental papilla, then wrapped in a C-shape around each proximal surface with vertical up-and-down strokes."
+        },
+        {
+          id: 15,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Techniques',
+          question: "How far beneath the gingival margin should dental floss be gently guided during proper subgingival flossing?",
+          options: [
+            "Stop strictly above the gingival margin without touching the sulcus",
+            "Approximately 2 to 3 mm into the gingival sulcus until gentle tissue resistance is met",
+            "At least 6 to 7 mm to reach the alveolar bone crest",
+            "Only until the interdental papilla begins to bleed"
+          ],
+          correctIndex: 1,
+          hint: "A healthy gingival sulcus is 1–3 mm deep.",
+          rationale: "Correct: B. Floss should be gently slid 2 to 3 mm beneath the gingival margin into the sulcus until soft tissue resistance is felt, then moved vertically to disrupt subgingival biofilm without lacerating the junctional epithelium."
+        },
+        {
+          id: 16,
+          domain: 'Preventive Procedures',
+          topic: 'Flossing Techniques',
+          question: "All of the following are proper flossing technique principles EXCEPT:",
+          options: [
+            "Advancing to a clean segment of floss as you move to each new interproximal contact",
+            "Adapting the floss in a C-shape around both the mesial and distal surfaces",
+            "Using controlled vertical up-and-down strokes against each proximal wall",
+            "Reusing the exact same segment of floss across all quadrants to conserve material"
+          ],
+          correctIndex: 3,
+          hint: "Think about cross-contamination of plaque and periodontal pathogens from one site to another.",
+          rationale: "Correct: D (this is the EXCEPTION). Reusing the same frayed, plaque-laden segment across all quadrants transfers bacteria and reduces cleaning efficiency; a fresh section of floss should be advanced for each contact."
+        },
+
+        // ==================== SECTION D: ERUPTION DATES & FDI (Q17–Q23) ====================
+        {
+          id: 17,
+          domain: 'Dental Sciences',
+          topic: 'Eruption Dates & FDI',
+          diagramId: 'fdiMap',
+          question: "Using the Canadian FDI system shown above, which primary teeth are typically the VERY FIRST to erupt into the oral cavity, and at what average age?",
+          options: [
+            "Teeth 51 and 61 (maxillary primary central incisors) at 4–6 months",
+            "Teeth 71 and 81 (mandibular primary central incisors) at 6–10 months",
+            "Teeth 74 and 84 (mandibular primary first molars) at 12–16 months",
+            "Teeth 36 and 46 (mandibular permanent first molars) at 6–7 years"
+          ],
+          correctIndex: 1,
+          hint: "Mandibular teeth generally erupt before maxillary teeth; look at Quadrants 7 and 8.",
+          rationale: "Correct: B. The mandibular primary central incisors (FDI 71 and 81) are typically the first teeth to erupt into the oral cavity at approximately 6 to 10 months of age."
+        },
+        {
+          id: 18,
+          domain: 'Dental Sciences',
+          topic: 'Eruption Dates & FDI',
+          question: "A mother brings her 6.5-year-old child in worried about a new molar erupting behind the baby teeth without any baby tooth falling out. Which permanent tooth is most likely erupting?",
+          options: [
+            "Permanent first molar (e.g., tooth 36 or 46 / 16 or 26)",
+            "Permanent second premolar (e.g., tooth 35 or 45)",
+            "Permanent second molar (e.g., tooth 37 or 47)",
+            "Primary second molar (e.g., tooth 75 or 85)"
+          ],
+          correctIndex: 0,
+          hint: "Permanent molars are non-succedaneous (they do not replace a primary tooth) and the first ones are called '6-year molars'.",
+          rationale: "Correct: A. Permanent first molars (16, 26, 36, 46) erupt distal to the primary second molars around age 6–7 without exfoliating any primary teeth."
+        },
+        {
+          id: 19,
+          domain: 'Dental Sciences',
+          topic: 'Eruption Dates & FDI',
+          question: "By what age is the primary dentition of 20 teeth typically completely erupted, and which primary teeth erupt last?",
+          options: [
+            "18 months; primary canines (53, 63, 73, 83)",
+            "2.5 to 3 years (24–33 months); primary second molars (55, 65, 75, 85)",
+            "4 to 5 years; primary first molars (54, 64, 74, 84)",
+            "6 years; primary lateral incisors (52, 62, 72, 82)"
+          ],
+          correctIndex: 1,
+          hint: "The last deciduous teeth to erupt are the most posterior ones in Quadrants 5–8.",
+          rationale: "Correct: B. All 20 primary teeth are normally erupted by 2.5 to 3 years of age (24–33 months), with the primary second molars (FDI 55, 65, 75, 85) erupting last."
+        },
+        {
+          id: 20,
+          domain: 'Dental Sciences',
+          topic: 'Eruption Dates & FDI',
+          question: "Which age range defines the mixed dentition period in normal human dental development?",
+          options: [
+            "6 months to 3 years of age",
+            "3 to 6 years of age",
+            "Approximately 6 to 12 years of age",
+            "12 to 18 years of age"
+          ],
+          correctIndex: 2,
+          hint: "Mixed dentition begins with the eruption of the first permanent tooth and ends when the last primary tooth is exfoliated.",
+          rationale: "Correct: C. The mixed dentition period spans roughly ages 6 to 12, beginning with the eruption of the permanent first molars/central incisors (~6 years) and ending when the last primary tooth sheds (~12 years)."
+        },
+        {
+          id: 21,
+          domain: 'Dental Sciences',
+          topic: 'Eruption Dates & FDI',
+          question: "Comparing the eruption chronology of permanent canines, how do mandibular canines (33, 43) compare to maxillary canines (13, 23)?",
+          options: [
+            "Maxillary canines erupt 2 years earlier than mandibular canines",
+            "Mandibular canines erupt earlier at 9–10 years, while maxillary canines erupt later at 11–12 years",
+            "Both maxillary and mandibular canines erupt simultaneously at age 7",
+            "Mandibular canines are the very last permanent teeth to erupt at age 17"
+          ],
+          correctIndex: 1,
+          hint: "Maxillary canines are famous for erupting late—often after the premolars—which is why they frequently become impacted.",
+          rationale: "Correct: B. Mandibular permanent canines (33, 43) erupt earlier around ages 9–10, whereas maxillary permanent canines (13, 23) erupt later at ages 11–12 (often after the maxillary premolars)."
+        },
+        {
+          id: 22,
+          domain: 'Dental Sciences',
+          topic: 'Eruption Dates & FDI',
+          caseId: 'c2',
+          question: "Which permanent teeth are typically erupting around ages 11–13 in this patient and are commonly referred to as '12-year molars'?",
+          options: [
+            "Permanent first molars (16, 26, 36, 46)",
+            "Permanent second molars (17, 27, 37, 47)",
+            "Permanent third molars (18, 28, 38, 48)",
+            "Permanent second premolars (15, 25, 35, 45)"
+          ],
+          correctIndex: 1,
+          hint: "Ignore the penicillin allergy red herring—identify the molars that erupt around age 12.",
+          rationale: "Correct: B. Permanent second molars (FDI 17, 27, 37, 47) erupt around ages 11 to 13 and are clinically known as the '12-year molars'."
+        },
+        {
+          id: 23,
+          domain: 'Patient Records',
+          topic: 'Eruption Dates & FDI',
+          caseId: 'c2',
+          diagramId: 'fdiMap',
+          question: "The dentist notes a retained primary tooth 63 in this 11-year-old patient and asks for a periapical radiograph. Which permanent successor tooth is expected to replace tooth 63?",
+          options: [
+            "Tooth 13 (maxillary right permanent canine)",
+            "Tooth 23 (maxillary left permanent canine)",
+            "Tooth 33 (mandibular left permanent canine)",
+            "Tooth 24 (maxillary left permanent first premolar)"
+          ],
+          correctIndex: 1,
+          hint: "Primary Quadrant 6 corresponds directly to Permanent Quadrant 2 (maxillary left).",
+          rationale: "Correct: B. Primary tooth 63 is the maxillary left primary canine; its permanent succedaneous replacement is tooth 23 (maxillary left permanent canine)."
+        },
+
+        // ==================== SECTION E: ENDODONTIC FILES & INSTRUMENTS (Q24–Q30) ====================
+        {
+          id: 24,
+          domain: 'Patient Care Procedures',
+          topic: 'Endodontic Files',
+          matchingId: 'm3',
+          diagramId: 'endoFiles',
+          question: "Look at Instrument A in Figure 1. This delicate instrument has protruding barbs along its shaft and is used solely to extirpate vital pulp tissue or retrieve cotton pellets without binding in dentin.",
+          options: ["Barbed Broach", "K-Type File", "Hedstrom File", "Gates-Glidden Drill", "Lentulo Spiral"],
+          correctIndex: 0,
+          hint: "Its short sharp projections snag soft pulp tissue so it can be lifted out in one piece.",
+          rationale: "Correct: A (Barbed Broach). A barbed broach has protruding barbs cut into a soft wire shaft to extirpate vital pulp tissue or retrieve cotton pellets; it must never be forced or bound against dentin walls."
+        },
+        {
+          id: 25,
+          domain: 'Patient Care Procedures',
+          topic: 'Endodontic Files',
+          matchingId: 'm3',
+          diagramId: 'endoFiles',
+          question: "Look at Instrument C in Figure 1. Machined into a series of sharp stacked cones, this file cuts aggressively ONLY on the pull/withdrawal stroke and must never be rotated to avoid breakage.",
+          options: ["Barbed Broach", "K-Type File", "Hedstrom File", "Gates-Glidden Drill", "Lentulo Spiral"],
+          correctIndex: 2,
+          hint: "Its 'Christmas-tree' / stacked-cone flute design makes it very efficient on withdrawal but prone to fracture if twisted.",
+          rationale: "Correct: C (Hedstrom File). Hedstrom files are milled into stacked cones that cut dentin aggressively on the pull stroke only; rotating them can lock the flutes and fracture the file."
+        },
+        {
+          id: 26,
+          domain: 'Patient Care Procedures',
+          topic: 'Endodontic Files',
+          matchingId: 'm3',
+          diagramId: 'endoFiles',
+          question: "Look at Instrument B in Figure 1. Manufactured by twisting a square or triangular stainless-steel blank, this is the primary hand file for initial canal exploration, debridement, and shaping.",
+          options: ["Barbed Broach", "K-Type File", "Hedstrom File", "Gates-Glidden Drill", "Lentulo Spiral"],
+          correctIndex: 1,
+          hint: "The workhorse hand file of endodontics, recognized by its tight, uniform twisted flutes.",
+          rationale: "Correct: B (K-Type File). K-type files are made by twisting a square or triangular metal blank to create tight cutting flutes, making them the standard hand instrument for initial canal negotiation, debridement, and shaping."
+        },
+        {
+          id: 27,
+          domain: 'Patient Care Procedures',
+          topic: 'Endodontic Files',
+          matchingId: 'm3',
+          diagramId: 'endoFiles',
+          question: "Look at Instrument D in Figure 1. This flexible, rotary spiral wire instrument is mounted in a slow-speed handpiece to spin sealer or calcium hydroxide paste into the prepared canal.",
+          options: ["Barbed Broach", "K-Type File", "Hedstrom File", "Gates-Glidden Drill", "Lentulo Spiral"],
+          correctIndex: 4,
+          hint: "An open corkscrew-like rotary carrier used to deliver intracanal medicaments or sealer.",
+          rationale: "Correct: E (Lentulo Spiral). A Lentulo spiral is a flexible rotary wire spiral used in a slow-speed latch handpiece to carry and spin endodontic sealer or calcium hydroxide paste into the root canal."
+        },
+        {
+          id: 28,
+          domain: 'Patient Care Procedures',
+          topic: 'Endodontic Files',
+          caseId: 'c3',
+          question: "The dentist requests a rotary instrument with a flame-shaped cutting head and a safe non-cutting tip to flare the coronal third of the canal orifice on tooth 46. Which instrument should the dental assistant transfer?",
+          options: [
+            "Gates-Glidden drill",
+            "Barbed broach",
+            "Endodontic explorer (DG-16)",
+            "Glick #1 instrument"
+          ],
+          correctIndex: 0,
+          hint: "Look for the latch-type rotary bur with a bud/flame-shaped head and safety tip designed for orifice flaring.",
+          rationale: "Correct: A. A Gates-Glidden drill has a flame-shaped cutting head with a non-cutting safety tip to enlarge and flare the coronal third of root canal orifices without perforating the canal wall."
+        },
+        {
+          id: 29,
+          domain: 'Patient Care Procedures',
+          topic: 'Endodontic Files',
+          caseId: 'c3',
+          question: "Before the dentist inserts a K-type file into the mesial canal of tooth 46, what is the purpose of the small silicone rubber stop positioned on the file shaft?",
+          options: [
+            "To absorb irrigant solution during filing",
+            "To mark and maintain the predetermined working length so the file does not over-instrument past the apex",
+            "To color-code the file diameter according to ISO sizing",
+            "To prevent the file from slipping out of the dentist's gloved fingers"
+          ],
+          correctIndex: 1,
+          hint: "Aligned with a coronal reference point (like a cusp tip) to keep instrumentation precisely within the root canal.",
+          rationale: "Correct: B. The silicone rubber stop marks the exact working length of the canal relative to a coronal reference point, preventing over-instrumentation through the apical foramen."
+        },
+        {
+          id: 30,
+          domain: 'Patient Care Procedures',
+          topic: 'Endodontic Files',
+          caseId: 'c3',
+          question: "During obturation of tooth 46 using lateral condensation of gutta-percha, which hand instrument has a smooth, tapered, pointed tip designed to compress gutta-percha laterally against the canal walls to make room for accessory cones?",
+          options: [
+            "Endodontic plugger",
+            "Endodontic spreader",
+            "Spoon excavator",
+            "Hedstrom file"
+          ],
+          correctIndex: 1,
+          hint: "Distinguish the pointed instrument for lateral condensation from the flat-tipped instrument used for vertical condensation.",
+          rationale: "Correct: B. An endodontic spreader has a smooth, tapered, pointed tip used to compact gutta-percha laterally and create space for accessory cones. A plugger (A) has a flat tip used for vertical condensation."
+        },
+
+        // ==================== SECTION F: CORE CANADIAN NDAEB DOMAINS (Q31–Q50) ====================
+        {
+          id: 31,
+          domain: 'Preventive Procedures',
+          topic: 'Core Clinical & IPAC',
+          caseId: 'c2',
+          question: "For the 11-year-old patient's newly erupted tooth 37, what is the single most critical factor for long-term retention of a resin pit-and-fissure sealant?",
+          options: [
+            "Applying topical fluoride gel immediately before acid etching",
+            "Maintaining strict moisture control and isolation after acid etching to prevent salivary contamination",
+            "Using a high-speed handpiece to widen all occlusal grooves",
+            "Leaving the enamel slightly wet with saliva to improve resin flow"
+          ],
+          correctIndex: 1,
+          hint: "Salivary proteins instantly plug the microscopic enamel pores created by phosphoric acid etching.",
+          rationale: "Correct: B. Strict moisture control and isolation after acid etching is the most critical factor for sealant retention. If saliva contaminates etched enamel, the surface must be rinsed, dried, and re-etched."
+        },
+        {
+          id: 32,
+          domain: 'Ethical & Legal Practice',
+          topic: 'Core Clinical & IPAC',
+          question: "A dental assistant is asked by a dentist to perform an intraoral procedure that is outside the assistant's legal provincial scope of practice. What is the dental assistant's professional responsibility?",
+          options: [
+            "Perform the procedure if the dentist promises to accept full legal responsibility",
+            "Politely decline to perform the procedure, as a dental assistant is legally accountable for working within provincial regulatory scope",
+            "Perform the procedure only if the patient signs a verbal consent",
+            "Perform the procedure once and report it at the end of the year"
+          ],
+          correctIndex: 1,
+          hint: "A supervising dentist cannot legally authorize a dental assistant to exceed provincial statutory scope.",
+          rationale: "Correct: B. Every regulated dental assistant in Canada is individually accountable to their provincial regulatory body and must decline any delegated task that falls outside their legal scope of practice."
+        },
+        {
+          id: 33,
+          domain: 'Ethical & Legal Practice',
+          topic: 'Core Clinical & IPAC',
+          question: "A 9-year-old child presents with unexplained bilateral facial bruising, a fractured tooth 21, and inconsistent stories from the accompanying guardian. What is the dental assistant's legal obligation in Canada?",
+          options: [
+            "Wait until the next 6-month recall to see if new injuries appear",
+            "Confront the guardian directly in the reception area",
+            "Document objective findings accurately and ensure mandatory reporting to the provincial child protection authority immediately",
+            "Keep the suspicions confidential under patient privacy laws"
+          ],
+          correctIndex: 2,
+          hint: "Child protection mandatory reporting laws supersede routine confidentiality.",
+          rationale: "Correct: C. Canadian healthcare professionals are legally mandated to objectively document physical/behavioral findings and report suspected child abuse immediately to provincial child protection authorities."
+        },
+        {
+          id: 34,
+          domain: 'Dental Sciences',
+          topic: 'Core Clinical & IPAC',
+          question: "A patient taking phenytoin (Dilantin) for epilepsy presents with generalized, firm, pink, bulbous gingival overgrowth. What is this condition called?",
+          options: [
+            "Acute necrotizing ulcerative gingivitis",
+            "Drug-induced gingival hyperplasia (enlargement)",
+            "Pseudomembranous candidiasis",
+            "Herpetic gingivostomatitis"
+          ],
+          correctIndex: 1,
+          hint: "Phenytoin, cyclosporine, and calcium channel blockers (like nifedipine) are the three classic drug triggers.",
+          rationale: "Correct: B. Phenytoin (Dilantin) is a classic cause of drug-induced gingival hyperplasia (enlargement), presenting as firm, fibrotic, bulbous gingival tissue that can be exacerbated by plaque."
+        },
+        {
+          id: 35,
+          domain: 'Dental Sciences',
+          topic: 'Core Clinical & IPAC',
+          question: "Which nerve block provides anesthesia to the mandibular teeth from the midline to the third molar on one side, as well as the lingual soft tissues and anterior two-thirds of the tongue?",
+          options: [
+            "Posterior superior alveolar nerve block",
+            "Inferior alveolar nerve block (with lingual nerve involvement)",
+            "Nasopalatine nerve block",
+            "Mental nerve block"
+          ],
+          correctIndex: 1,
+          hint: "Administered near the mandibular foramen on the medial aspect of the ramus.",
+          rationale: "Correct: B. The inferior alveolar nerve block anesthetizes all mandibular teeth to the midline on that side; because the lingual nerve lies adjacent to the injection site, it also anesthetizes the lingual gingiva and anterior two-thirds of the tongue."
+        },
+        {
+          id: 36,
+          domain: 'Clinical Support / IPAC',
+          topic: 'Core Clinical & IPAC',
+          question: "According to Canadian IPAC standards, what is the required frequency for biological spore testing (biological indicator) of a steam autoclave used in a dental office?",
+          options: [
+            "Once per month",
+            "Daily (every day the sterilizer is used) and with every load containing implantable devices",
+            "Only after the sterilizer is repaired",
+            "Once every two weeks"
+          ],
+          correctIndex: 1,
+          hint: "Canadian provincial IPAC standards (e.g., RCDSO/PHO/CSA Z314) mandate daily spore monitoring when in use.",
+          rationale: "Correct: B. Canadian IPAC standards require biological indicator (spore) testing daily (every day the sterilizer is used) and with every load containing implantable devices."
+        },
+        {
+          id: 37,
+          domain: 'Clinical Support / IPAC',
+          topic: 'Core Clinical & IPAC',
+          question: "When placing an unbagged contaminated instrument cassette into an ultrasonic cleaner, why must the lid always be tightly closed during operation?",
+          options: [
+            "To increase the water temperature to 121°C",
+            "To contain contaminated aerosols and splatter generated by ultrasonic cavitation",
+            "To sterilize the instruments inside the tank",
+            "To prevent the enzymatic solution from turning blue"
+          ],
+          correctIndex: 1,
+          hint: "High-frequency sound waves create microscopic imploding bubbles that release airborne droplets.",
+          rationale: "Correct: B. Ultrasonic cavitation generates contaminated aerosols and splatter; keeping the lid tightly closed during the cycle protects staff and prevents environmental contamination."
+        },
+        {
+          id: 38,
+          domain: 'Clinical Support / IPAC',
+          topic: 'Core Clinical & IPAC',
+          question: "What is the correct order for donning (putting on) Personal Protective Equipment (PPE) prior to a clinical procedure?",
+          options: [
+            "Gloves → Mask → Gown → Eyewear",
+            "Hand hygiene → Gown → Mask → Protective eyewear/face shield → Gloves",
+            "Mask → Gloves → Eyewear → Gown",
+            "Eyewear → Gloves → Gown → Mask"
+          ],
+          correctIndex: 1,
+          hint: "Gloves are always put on LAST so they remain clean and can overlap the gown cuffs.",
+          rationale: "Correct: B. Proper PPE donning sequence is: perform hand hygiene, put on gown, put on mask, put on protective eyewear/face shield, and put on gloves last."
+        },
+        {
+          id: 39,
+          domain: 'Clinical Support / IPAC',
+          topic: 'Core Clinical & IPAC',
+          question: "After an accidental percutaneous exposure (needlestick injury) with a contaminated anesthetic needle, what is the immediate first-aid action?",
+          options: [
+            "Squeeze the puncture aggressively and pour bleach on the wound",
+            "Wash the puncture site thoroughly with soap and running water without squeezing or scrubbing aggressively, then report immediately for post-exposure protocol",
+            "Apply a bandage and finish the rest of the workday before reporting",
+            "Recap the needle with two hands before washing"
+          ],
+          correctIndex: 1,
+          hint: "Gentle flushing with soap and water removes surface blood without forcing pathogens deeper into tissue.",
+          rationale: "Correct: B. Immediately allow the wound to bleed gently while washing thoroughly with soap and running water (avoid squeezing, sucking, or harsh antiseptics), then report immediately for medical post-exposure evaluation."
+        },
+        {
+          id: 40,
+          domain: 'Patient Records',
+          topic: 'Core Clinical & IPAC',
+          question: "On a standard Canadian dental odontogram, what does a blue-outlined restoration with red margins (or a red outline around an existing restoration) typically indicate?",
+          options: [
+            "A healthy, intact composite restoration",
+            "Recurrent caries or a defective restoration requiring replacement",
+            "A congenitally missing tooth",
+            "A completed root canal treatment"
+          ],
+          correctIndex: 1,
+          hint: "In Canadian charting, blue = existing/completed work, while red = active disease or treatment needed.",
+          rationale: "Correct: B. Red markings around an existing blue restoration signify recurrent caries or a defective margin requiring replacement."
+        },
+        {
+          id: 41,
+          domain: 'Patient Records',
+          topic: 'Core Clinical & IPAC',
+          question: "Which normal resting adult respiratory rate range is expected when recording baseline vital signs?",
+          options: [
+            "6 to 10 breaths per minute",
+            "12 to 20 breaths per minute",
+            "24 to 30 breaths per minute",
+            "32 to 40 breaths per minute"
+          ],
+          correctIndex: 1,
+          hint: "Count quietly for 30 seconds and multiply by 2 right after checking the radial pulse.",
+          rationale: "Correct: B. The normal resting respiratory rate for a healthy adult is 12 to 20 breaths per minute."
+        },
+        {
+          id: 42,
+          domain: 'Patient Care Procedures',
+          topic: 'Core Clinical & IPAC',
+          question: "On a panoramic radiograph, the patient's anterior teeth appear severely narrowed and blurred, and the spine is superimposed over the ramus. What patient positioning error occurred?",
+          options: [
+            "The patient was positioned too far back from the focal trough",
+            "The patient was positioned too far forward of the focal trough",
+            "The patient's chin was tipped too high",
+            "The patient did not remove their eyeglasses"
+          ],
+          correctIndex: 1,
+          hint: "Forward = skinny/narrow anterior teeth; backward = wide/fat anterior teeth.",
+          rationale: "Correct: B. Positioning the patient too far forward (anterior to the focal trough) causes the anterior teeth to appear narrowed and blurred with the cervical spine superimposed over the ramus."
+        },
+        {
+          id: 43,
+          domain: 'Patient Care Procedures',
+          topic: 'Core Clinical & IPAC',
+          question: "On a maxillary molar periapical radiograph, which radiopaque anatomical landmark often appears superior and posterior to the maxillary tuberosity and can resemble a root tip?",
+          options: [
+            "Mental foramen",
+            "Coronoid process of the mandible",
+            "Incisive foramen",
+            "Genial tubercles"
+          ],
+          correctIndex: 1,
+          hint: "When the mouth opens wide, this triangular mandibular process swings forward behind the upper molars.",
+          rationale: "Correct: B. The coronoid process of the mandible frequently projects as a triangular radiopacity posterior/inferior to the maxillary tuberosity on maxillary molar periapical radiographs."
+        },
+        {
+          id: 44,
+          domain: 'Patient Care Procedures',
+          topic: 'Core Clinical & IPAC',
+          question: "When mixing zinc phosphate cement on a cool glass slab for permanent crown cementation, why must the powder be incorporated in small increments over a wide area for 60–90 seconds?",
+          options: [
+            "To speed up the setting reaction so it hardens in 15 seconds",
+            "To dissipate the exothermic heat of reaction and extend working time",
+            "To make the cement radiolucent on future radiographs",
+            "To prevent the cement from adhering to the glass slab"
+          ],
+          correctIndex: 1,
+          hint: "Zinc phosphate produces significant heat when powder and phosphoric acid liquid react.",
+          rationale: "Correct: B. Mixing zinc phosphate in small increments over a wide area on a cool glass slab dissipates exothermic heat, prevents pulpal irritation, and maximizes working time."
+        },
+        {
+          id: 45,
+          domain: 'Patient Care Procedures',
+          topic: 'Core Clinical & IPAC',
+          question: "What is the primary reason an irreversible hydrocolloid (alginate) impression must be poured in gypsum promptly (or wrapped in a damp paper towel in a sealed bag for no more than ~10–15 minutes)?",
+          options: [
+            "Alginate becomes toxic if left on the counter",
+            "To prevent syneresis (water loss/shrinkage) or imbibition (water absorption/swelling) which cause dimensional distortion",
+            "Alginate will melt at room temperature",
+            "Gypsum cannot set if the alginate is older than 5 minutes"
+          ],
+          correctIndex: 1,
+          hint: "Alginate is mostly water, making it dimensionally unstable if it dries out or sits submerged in water.",
+          rationale: "Correct: B. Alginate rapidly loses water in air (syneresis, causing shrinkage) or absorbs excess water if submerged (imbibition, causing swelling); prompt pouring prevents dimensional distortion."
+        },
+        {
+          id: 46,
+          domain: 'Patient Care Procedures',
+          topic: 'Core Clinical & IPAC',
+          caseId: 'c4',
+          question: "What is the immediate first step in managing this patient's vasovagal syncope?",
+          options: [
+            "Administer intramuscular epinephrine 0.3 mg immediately",
+            "Stop treatment, clear the mouth, and place the patient in the supine position with feet slightly elevated",
+            "Keep the patient seated upright and offer a glass of cold water",
+            "Administer sublingual nitroglycerin"
+          ],
+          correctIndex: 1,
+          hint: "Ignore the mild seasonal allergies red herring—pale, clammy, lightheaded after local anesthetic in an anxious patient is classic vasovagal syncope.",
+          rationale: "Correct: B. For vasovagal syncope, immediately stop treatment, clear the oral cavity, and place the patient supine with feet slightly elevated (sub-supine) to restore cerebral blood flow, then loosen tight clothing and administer oxygen."
+        },
+        {
+          id: 47,
+          domain: 'Patient Care Procedures',
+          topic: 'Core Clinical & IPAC',
+          caseId: 'c4',
+          question: "Once the patient recovers and the dentist proceeds with the Class II (DO) composite on tooth 26, why is a sectional matrix band and separating ring preferred over a traditional flat Tofflemire band?",
+          options: [
+            "Sectional bands are required to prevent mercury release",
+            "It recreates a tighter, anatomically contoured interproximal contact for composite resin, which cannot be condensed like amalgam",
+            "Sectional bands eliminate the need for a wooden wedge",
+            "Tofflemire bands cannot fit around maxillary molars"
+          ],
+          correctIndex: 1,
+          hint: "Composite resin is soft and uncondensable compared to amalgam, so the matrix and ring must actively create separation and contour.",
+          rationale: "Correct: B. Because composite resin cannot be condensed laterally like amalgam, a contoured sectional matrix paired with a separating ring creates slight tooth separation and produces a tight, anatomical interproximal contact."
+        },
+        {
+          id: 48,
+          domain: 'Patient Care Procedures',
+          topic: 'Core Clinical & IPAC',
+          caseId: 'c4',
+          question: "During dental dam placement for tooth 26, which direction must the bow of the winged or wingless clamp always face?",
+          options: [
+            "Toward the mesial (anterior)",
+            "Toward the distal (posterior)",
+            "Toward the buccal cheek",
+            "Toward the palate"
+          ],
+          correctIndex: 1,
+          hint: "Orienting the bow away from the working field prevents it from obstructing handpieces and instruments.",
+          rationale: "Correct: B. The bow of a dental dam clamp must always face distally (toward the posterior of the mouth) so it remains out of the operator's line of sight and instrument access."
+        },
+        {
+          id: 49,
+          domain: 'Practice Management',
+          topic: 'Core Clinical & IPAC',
+          question: "In Canadian dental insurance billing, what does 'coordination of benefits (COB)' refer to when a patient is covered under two separate dental plans?",
+          options: [
+            "Billing both insurance companies for 100% of the fee to double reimbursement",
+            "Determining the primary and secondary carriers so combined reimbursement does not exceed 100% of the eligible fee",
+            "Canceling the secondary dental plan automatically",
+            "Combining a patient's dental coverage with their provincial hospital card"
+          ],
+          correctIndex: 1,
+          hint: "COB follows standard Canadian Life and Health Insurance Association (CLHIA) rules (e.g., own plan primary, birthday rule for children).",
+          rationale: "Correct: B. Coordination of benefits (COB) establishes which plan pays first (primary) and which pays second (secondary) so that total combined reimbursement never exceeds 100% of the eligible dental fee."
+        },
+        {
+          id: 50,
+          domain: 'Practice Management',
+          topic: 'Core Clinical & IPAC',
+          question: "Under Canadian Workplace Hazardous Materials Information System (WHMIS 2015 / GHS) regulations, what document must be readily accessible to all dental office staff for every hazardous chemical product on site?",
+          options: [
+            "Provincial Dental Fee Guide",
+            "Safety Data Sheet (SDS)",
+            "Patient Informed Consent Form",
+            "Sterilizer Biological Log"
+          ],
+          correctIndex: 1,
+          hint: "Formerly known as MSDS, this standardized 16-section document details chemical hazards, PPE, and first-aid measures.",
+          rationale: "Correct: B. Under WHMIS 2015 (aligned with GHS), an up-to-date 16-section Safety Data Sheet (SDS) must be readily accessible to all staff for every hazardous product in the dental office."
+        }
+      ];
+
+      const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+      const EXAM_SECONDS = 60 * 60; // 60 minutes (1.2 min/question NDAEB pace)
+
+      /* ======================================================================
+         STATE
+         ====================================================================== */
+      let state = {
+        mode: 'study', // 'study' | 'exam'
+        currentIndex: 0,
+        answers: {},
+        flagged: [],
+        hintsShown: [],
+        startTime: null,
+        endTime: null,
+        remainingSeconds: EXAM_SECONDS,
+        isSubmitted: false,
+        reviewFilter: 'all'
+      };
+      let timerId = null;
+
+      /* ======================================================================
+         DOM REFERENCES
+         ====================================================================== */
+      const $ = (id) => document.getElementById(id);
+      const els = {
+        viewLanding: $('view-landing'),
+        viewExam: $('view-exam'),
+        viewResults: $('view-results'),
+        resumeBanner: $('resume-banner'),
+        resumeSummary: $('resume-summary'),
+        btnResumeSession: $('btn-resume-session'),
+        btnClearSession: $('btn-clear-session'),
+        topbarControls: $('topbar-exam-controls'),
+        topbarModePill: $('topbar-mode-pill'),
+        topbarTimer: $('topbar-timer'),
+        timerText: $('timer-text'),
+        btnToggleGrid: $('btn-toggle-grid'),
+        btnTopbarSubmit: $('btn-topbar-submit'),
+        btnStartStudy: $('btn-start-study'),
+        btnStartExam: $('btn-start-exam'),
+        progressLabel: $('progress-label'),
+        answeredLabel: $('answered-label'),
+        progressFill: $('progress-fill'),
+        qNumBadge: $('q-num-badge'),
+        qDomainBadge: $('q-domain-badge'),
+        qTopicBadge: $('q-topic-badge'),
+        btnFlag: $('btn-flag'),
+        flagLabel: $('flag-label'),
+        caseBanner: $('case-banner'),
+        casePill: $('case-pill'),
+        caseTitle: $('case-title'),
+        caseText: $('case-text'),
+        matchingBanner: $('matching-banner'),
+        matchingTitle: $('matching-title'),
+        matchingText: $('matching-text'),
+        diagramContainer: $('diagram-container'),
+        qStem: $('q-stem'),
+        optionsList: $('options-list'),
+        hintWrap: $('hint-wrap'),
+        btnHint: $('btn-hint'),
+        hintBox: $('hint-box'),
+        hintText: $('hint-text'),
+        rationalePanel: $('rationale-panel'),
+        rationaleBanner: $('rationale-banner'),
+        rationaleText: $('rationale-text'),
+        btnPrev: $('btn-prev'),
+        btnNext: $('btn-next'),
+        navSidebar: $('nav-sidebar'),
+        navGrid: $('nav-grid'),
+        navFlaggedPill: $('nav-flagged-pill'),
+        btnSidebarSubmit: $('btn-sidebar-submit'),
+        // Results
+        resPassPill: $('res-pass-pill'),
+        resSub: $('res-sub'),
+        resScore: $('res-score'),
+        resPercent: $('res-percent'),
+        resTime: $('res-time'),
+        resFlagged: $('res-flagged'),
+        domainBars: $('domain-bars'),
+        topicBars: $('topic-bars'),
+        reviewList: $('review-list'),
+        cntIncorrect: $('cnt-incorrect'),
+        cntFlagged: $('cnt-flagged'),
+        btnCopySummary: $('btn-copy-summary'),
+        btnPrint: $('btn-print'),
+        btnRetake: $('btn-retake'),
+        btnHome: $('btn-home'),
+        // Modal & Toast
+        modalOverlay: $('modal-overlay'),
+        modalTitle: $('modal-title'),
+        modalBody: $('modal-body'),
+        modalCancel: $('modal-cancel'),
+        modalConfirm: $('modal-confirm'),
+        toast: $('toast')
+      };
+
+      /* ======================================================================
+         HELPERS, STORAGE, MODAL & TOAST
+         ====================================================================== */
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => els.toast.classList.add('hidden'), 2800);
+      }
+
+      let modalCallback = null;
+      function showModal(title, body, confirmText, onConfirm) {
+        els.modalTitle.textContent = title;
+        els.modalBody.textContent = body;
+        els.modalConfirm.textContent = confirmText;
+        modalCallback = onConfirm;
+        els.modalOverlay.classList.remove('hidden');
+      }
+      function hideModal() {
+        els.modalOverlay.classList.add('hidden');
+        modalCallback = null;
+      }
+
+      function saveSession() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          // Ignore storage quota / private mode errors
+        }
+      }
+
+      function loadSession() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return null;
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !parsed.isSubmitted) {
+            return parsed;
+          }
+        } catch (err) {
+          return null;
+        }
+        return null;
+      }
+
+      function clearSession() {
+        try {
+          localStorage.removeItem(STORAGE_KEY);
+        } catch (err) {}
+        els.resumeBanner.classList.add('hidden');
+      }
+
+      function checkSavedSessionOnLanding() {
+        const saved = loadSession();
+        if (saved) {
+          const ansCount = Object.keys(saved.answers || {}).length;
+          const modeName = saved.mode === 'exam' ? 'Exam Simulation Mode' : 'Study Mode';
+          els.resumeSummary.textContent = `${modeName} • Question ${(saved.currentIndex || 0) + 1} of 50 • ${ansCount} answered`;
+          els.resumeBanner.classList.remove('hidden');
+        } else {
+          els.resumeBanner.classList.add('hidden');
+        }
+      }
+
+      /* ======================================================================
+         EXAM LIFECYCLE
+         ====================================================================== */
+      function startTimer() {
+        clearInterval(timerId);
+        els.timerText.textContent = formatTime(state.remainingSeconds);
+        els.topbarTimer.classList.toggle('warning', state.remainingSeconds <= 300);
+        timerId = setInterval(() => {
+          state.remainingSeconds--;
+          els.timerText.textContent = formatTime(state.remainingSeconds);
+          if (state.remainingSeconds <= 300) {
+            els.topbarTimer.classList.add('warning');
+          }
+          if (state.remainingSeconds % 5 === 0) saveSession();
+          if (state.remainingSeconds <= 0) {
+            clearInterval(timerId);
+            finishExam();
+          }
+        }, 1000);
+      }
+
+      function launchExamUI() {
+        els.viewLanding.classList.add('hidden');
+        els.viewResults.classList.add('hidden');
+        els.viewExam.classList.remove('hidden');
+        els.topbarControls.classList.remove('hidden');
+
+        if (state.mode === 'study') {
+          els.topbarModePill.textContent = 'Study Mode';
+          els.topbarTimer.classList.add('hidden');
+          clearInterval(timerId);
+        } else {
+          els.topbarModePill.textContent = 'Exam Simulation';
+          els.topbarTimer.classList.remove('hidden');
+          startTimer();
+        }
+
+        renderQuestion();
+        renderNavigator();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function startNewExam(mode) {
+        clearInterval(timerId);
+        state = {
+          mode,
+          currentIndex: 0,
+          answers: {},
+          flagged: [],
+          hintsShown: [],
+          startTime: Date.now(),
+          endTime: null,
+          remainingSeconds: EXAM_SECONDS,
+          isSubmitted: false,
+          reviewFilter: 'all'
+        };
+        saveSession();
+        launchExamUI();
+      }
+
+      function resumeSavedExam() {
+        const saved = loadSession();
+        if (!saved) return;
+        state = Object.assign({
+          mode: 'study',
+          currentIndex: 0,
+          answers: {},
+          flagged: [],
+          hintsShown: [],
+          startTime: Date.now(),
+          endTime: null,
+          remainingSeconds: EXAM_SECONDS,
+          isSubmitted: false,
+          reviewFilter: 'all'
+        }, saved);
+        launchExamUI();
+        showToast('Resumed your saved session.');
+      }
+
+      function requestSubmit() {
+        const answered = Object.keys(state.answers).length;
+        const unanswered = QUESTIONS.length - answered;
+        const flagged = state.flagged.length;
+        let msg = `You have answered ${answered} of ${QUESTIONS.length} questions.`;
+        if (unanswered > 0) msg += ` ${unanswered} question${unanswered > 1 ? 's are' : ' is'} still unanswered.`;
+        if (flagged > 0) msg += ` You have ${flagged} flagged item${flagged > 1 ? 's' : ''}.`;
+        msg += ' Submit now to view your 7-Domain & High-Yield Topic analytics?';
+        showModal('Submit Practice Exam?', msg, 'Submit & Score', finishExam);
+      }
+
+      function finishExam() {
+        clearInterval(timerId);
+        state.isSubmitted = true;
+        state.endTime = Date.now();
+        clearSession();
+        els.viewExam.classList.add('hidden');
+        els.topbarControls.classList.add('hidden');
+        els.viewResults.classList.remove('hidden');
+        renderResults();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      /* ======================================================================
+         RENDER QUESTION & NAVIGATOR
+         ====================================================================== */
+      function renderQuestion() {
+        const q = QUESTIONS[state.currentIndex];
+        const userAns = state.answers[q.id];
+        const hasAnswered = userAns !== undefined;
+        const isStudy = state.mode === 'study';
+        const isFlagged = state.flagged.includes(q.id);
+
+        // Progress
+        const answeredTotal = Object.keys(state.answers).length;
+        els.progressLabel.textContent = `Question ${state.currentIndex + 1} of ${QUESTIONS.length}`;
+        els.answeredLabel.textContent = `${answeredTotal} / ${QUESTIONS.length} Answered`;
+        els.progressFill.style.width = `${((state.currentIndex + 1) / QUESTIONS.length) * 100}%`;
+
+        // Badges
+        els.qNumBadge.textContent = `Q${q.id}`;
+        els.qDomainBadge.textContent = q.domain;
+        els.qTopicBadge.textContent = q.topic;
+
+        // Flag
+        els.btnFlag.classList.toggle('flagged', isFlagged);
+        els.flagLabel.textContent = isFlagged ? 'Flagged' : 'Flag for Review';
+
+        // Case Vignette
+        if (q.caseId && CASES[q.caseId]) {
+          const c = CASES[q.caseId];
+          els.casePill.textContent = c.pill;
+          els.caseTitle.textContent = c.title;
+          els.caseText.textContent = c.text;
+          els.caseBanner.classList.remove('hidden');
+        } else {
+          els.caseBanner.classList.add('hidden');
+        }
+
+        // Extended Matching
+        if (q.matchingId && MATCHING[q.matchingId]) {
+          const m = MATCHING[q.matchingId];
+          els.matchingTitle.textContent = m.title;
+          els.matchingText.textContent = m.text;
+          els.matchingBanner.classList.remove('hidden');
+        } else {
+          els.matchingBanner.classList.add('hidden');
+        }
+
+        // Inline SVG Diagram
+        if (q.diagramId && SVG_DIAGRAMS[q.diagramId]) {
+          els.diagramContainer.innerHTML = SVG_DIAGRAMS[q.diagramId];
+          els.diagramContainer.classList.remove('hidden');
+        } else {
+          els.diagramContainer.classList.add('hidden');
+          els.diagramContainer.innerHTML = '';
+        }
+
+        // Stem
+        els.qStem.textContent = q.question;
+
+        // Options (4 or 5)
+        els.optionsList.innerHTML = '';
+        q.options.forEach((optText, idx) => {
+          const isSelected = userAns === idx;
+          const isCorrect = idx === q.correctIndex;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.setAttribute('role', 'radio');
+          btn.setAttribute('aria-checked', String(isSelected));
+
+          let statusHtml = '';
+          if (isStudy && hasAnswered) {
+            if (isCorrect) {
+              btn.classList.add('correct');
+              statusHtml = '<span class="opt-status ok">✓ Correct</span>';
+            } else if (isSelected) {
+              btn.classList.add('incorrect');
+              statusHtml = '<span class="opt-status bad">✕ Your Choice</span>';
+            } else {
+              btn.classList.add('dimmed');
+            }
+          } else if (isSelected) {
+            btn.classList.add('selected');
+          }
+
+          btn.innerHTML = `
+            <span class="opt-letter">${LETTERS[idx]}</span>
+            <span class="opt-text">${optText}</span>
+            ${statusHtml}
+          `;
+          btn.addEventListener('click', () => handleSelectOption(idx));
+          els.optionsList.appendChild(btn);
+        });
+
+        // Study Mode Hint
+        if (isStudy) {
+          els.hintWrap.classList.remove('hidden');
+          if (state.hintsShown.includes(q.id)) {
+            els.hintText.textContent = q.hint;
+            els.hintBox.classList.remove('hidden');
+            els.btnHint.classList.add('hidden');
+          } else {
+            els.hintBox.classList.add('hidden');
+            els.btnHint.classList.remove('hidden');
+          }
+        } else {
+          els.hintWrap.classList.add('hidden');
+        }
+
+        // Study Mode Rationale
+        if (isStudy && hasAnswered) {
+          const right = userAns === q.correctIndex;
+          els.rationalePanel.classList.remove('hidden');
+          els.rationaleBanner.className = `rationale-banner ${right ? 'ok' : 'bad'}`;
+          els.rationaleBanner.textContent = right
+            ? `✓ Correct — Option ${LETTERS[q.correctIndex]}`
+            : `✕ Incorrect — Correct Answer is Option ${LETTERS[q.correctIndex]}`;
+          els.rationaleText.textContent = q.rationale;
+        } else {
+          els.rationalePanel.classList.add('hidden');
+        }
+
+        // Prev / Next
+        els.btnPrev.disabled = state.currentIndex === 0;
+        els.btnNext.textContent = state.currentIndex === QUESTIONS.length - 1
+          ? 'Finish & Score Exam'
+          : 'Next Question →';
+      }
+
+      function handleSelectOption(idx) {
+        const q = QUESTIONS[state.currentIndex];
+        if (state.mode === 'study' && state.answers[q.id] !== undefined) return;
+        state.answers[q.id] = idx;
+        saveSession();
+        renderQuestion();
+        renderNavigator();
+      }
+
+      function renderNavigator() {
+        els.navFlaggedPill.textContent = `${state.flagged.length} Flagged`;
+        els.navGrid.innerHTML = '';
+
+        QUESTIONS.forEach((q, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nav-cell';
+          const userAns = state.answers[q.id];
+          const isAnswered = userAns !== undefined;
+          const isFlagged = state.flagged.includes(q.id);
+
+          if (state.mode === 'study' && isAnswered) {
+            btn.classList.add(userAns === q.correctIndex ? 'study-ok' : 'study-bad');
+          } else if (isAnswered) {
+            btn.classList.add('answered');
+          } else if (isFlagged) {
+            btn.classList.add('flagged-unans');
+          }
+
+          if (idx === state.currentIndex) btn.classList.add('current');
+
+          btn.innerHTML = `${q.id}${isFlagged ? '<span class="nav-dot"></span>' : ''}`;
+          btn.addEventListener('click', () => {
+            state.currentIndex = idx;
+            saveSession();
+            renderQuestion();
+            renderNavigator();
+          });
+          els.navGrid.appendChild(btn);
+        });
+      }
+
+      /* ======================================================================
+         RESULTS & DUAL ANALYTICS DASHBOARD
+         ====================================================================== */
+      let lastSummaryText = '';
+
+      function renderBarRows(container, orderList, statsMap) {
+        container.innerHTML = orderList.map((label) => {
+          const s = statsMap[label] || { correct: 0, total: 0 };
+          const pct = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+          const cls = pct >= 70 ? 'good' : (pct >= 50 ? 'mid' : 'low');
+          return `
+            <div class="domain-row">
+              <div class="domain-row-head">
+                <span>${label}</span>
+                <span>${s.correct} / ${s.total} (${pct}%)</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill ${cls}" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      function renderResults() {
+        let correct = 0;
+        const domainStats = {};
+        const topicStats = {};
+        DOMAINS.forEach((d) => { domainStats[d] = { correct: 0, total: 0 }; });
+        TOPICS.forEach((t) => { topicStats[t] = { correct: 0, total: 0 }; });
+
+        QUESTIONS.forEach((q) => {
+          domainStats[q.domain].total++;
+          topicStats[q.topic].total++;
+          if (state.answers[q.id] === q.correctIndex) {
+            correct++;
+            domainStats[q.domain].correct++;
+            topicStats[q.topic].correct++;
+          }
+        });
+
+        const pct = Math.round((correct / QUESTIONS.length) * 100);
+        const passed = pct >= 70;
+        const elapsedSec = Math.max(1, Math.round((state.endTime - state.startTime) / 1000));
+
+        els.resPassPill.className = `pass-pill ${passed ? 'pass' : 'review'}`;
+        els.resPassPill.textContent = passed ? '✓ Pass Benchmark Achieved (≥ 70%)' : 'Below 70% Pass Benchmark';
+        els.resSub.textContent = `${state.mode === 'study' ? 'Study Mode' : 'Exam Simulation Mode'} • Pass Benchmark: 70% (35/50)`;
+        els.resScore.textContent = `${correct} / ${QUESTIONS.length}`;
+        els.resPercent.textContent = `${pct}%`;
+        els.resPercent.style.color = passed ? 'var(--emerald-700)' : 'var(--rose-700)';
+        els.resTime.textContent = formatTime(elapsedSec);
+        els.resFlagged.textContent = state.flagged.length;
+
+        renderBarRows(els.domainBars, DOMAINS, domainStats);
+        renderBarRows(els.topicBars, TOPICS, topicStats);
+
+        els.cntIncorrect.textContent = QUESTIONS.length - correct;
+        els.cntFlagged.textContent = state.flagged.length;
+
+        // Build plain-text summary for Copy button
+        const topicLines = TOPICS.map((t) => {
+          const s = topicStats[t];
+          return `  - ${t}: ${s.correct}/${s.total} (${Math.round((s.correct / s.total) * 100)}%)`;
+        }).join('\n');
+        lastSummaryText = [
+          'NDAEB Level II Dental Assistant Practice Exam — Version 3 (50-Question Blueprint)',
+          `Result: ${correct}/50 (${pct}%) — ${passed ? 'PASS (≥70%)' : 'NEEDS REVIEW (<70%)'}`,
+          `Mode: ${state.mode === 'study' ? 'Study Mode' : 'Exam Simulation'} | Time Elapsed: ${formatTime(elapsedSec)}`,
+          'High-Yield Focus Breakdown:',
+          topicLines
+        ].join('\n');
+
+        renderReviewList();
+      }
+
+      function renderReviewList() {
+        const list = QUESTIONS.filter((q) => {
+          const right = state.answers[q.id] === q.correctIndex;
+          if (state.reviewFilter === 'incorrect') return !right;
+          if (state.reviewFilter === 'flagged') return state.flagged.includes(q.id);
+          return true;
+        });
+
+        if (!list.length) {
+          els.reviewList.innerHTML = `<p style="text-align:center; color:var(--slate-500); padding:24px 0;">No questions match this filter.</p>`;
+          return;
+        }
+
+        els.reviewList.innerHTML = list.map((q) => {
+          const userIdx = state.answers[q.id];
+          const right = userIdx === q.correctIndex;
+          const userText = userIdx !== undefined ? `${LETTERS[userIdx]}. ${q.options[userIdx]}` : 'Unanswered';
+          const correctText = `${LETTERS[q.correctIndex]}. ${q.options[q.correctIndex]}`;
+          const diagHtml = q.diagramId && SVG_DIAGRAMS[q.diagramId]
+            ? `<div class="diagram-box" style="margin:12px 0;">${SVG_DIAGRAMS[q.diagramId]}</div>`
+            : '';
+
+          return `
+            <article class="review-item">
+              <div class="q-meta-bar" style="margin-bottom:10px; padding-bottom:10px;">
+                <div class="q-badges">
+                  <span class="badge-num">Q${q.id}</span>
+                  <span class="badge-domain">${q.domain}</span>
+                  <span class="badge-topic">${q.topic}</span>
+                  ${state.flagged.includes(q.id) ? '<span class="nav-flag-pill">Flagged</span>' : ''}
+                </div>
+                <span class="opt-status ${right ? 'ok' : 'bad'}">${right ? '✓ Correct' : '✕ Incorrect'}</span>
+              </div>
+              <p style="margin:0 0 8px; font-weight:600; color:var(--slate-900);">${q.question}</p>
+              ${diagHtml}
+              <div class="review-ans-grid">
+                <div class="ans-box ${right ? 'right' : 'wrong'}">
+                  <strong>Your Answer:</strong><br/>${userText}
+                </div>
+                <div class="ans-box right">
+                  <strong>Correct Answer:</strong><br/>${correctText}
+                </div>
+              </div>
+              <div class="review-rationale">${q.rationale}</div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      /* ======================================================================
+         EVENT LISTENERS
+         ====================================================================== */
+      els.btnStartStudy.addEventListener('click', () => startNewExam('study'));
+      els.btnStartExam.addEventListener('click', () => startNewExam('exam'));
+      els.btnResumeSession.addEventListener('click', resumeSavedExam);
+      els.btnClearSession.addEventListener('click', () => {
+        showModal('Reset Saved Session?', 'This will clear your saved progress from this browser.', 'Reset Data', () => {
+          clearSession();
+          showToast('Saved session cleared.');
+        });
+      });
+
+      els.btnPrev.addEventListener('click', () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveSession();
+          renderQuestion();
+          renderNavigator();
+        }
+      });
+
+      els.btnNext.addEventListener('click', () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          saveSession();
+          renderQuestion();
+          renderNavigator();
+        } else {
+          requestSubmit();
+        }
+      });
+
+      els.btnFlag.addEventListener('click', () => {
+        const qId = QUESTIONS[state.currentIndex].id;
+        const pos = state.flagged.indexOf(qId);
+        if (pos === -1) state.flagged.push(qId);
+        else state.flagged.splice(pos, 1);
+        saveSession();
+        renderQuestion();
+        renderNavigator();
+      });
+
+      els.btnHint.addEventListener('click', () => {
+        const qId = QUESTIONS[state.currentIndex].id;
+        if (!state.hintsShown.includes(qId)) state.hintsShown.push(qId);
+        saveSession();
+        renderQuestion();
+      });
+
+      els.btnToggleGrid.addEventListener('click', () => {
+        els.navSidebar.classList.toggle('mobile-collapsed');
+      });
+
+      els.btnTopbarSubmit.addEventListener('click', requestSubmit);
+      els.btnSidebarSubmit.addEventListener('click', requestSubmit);
+
+      els.modalCancel.addEventListener('click', hideModal);
+      els.modalConfirm.addEventListener('click', () => {
+        const fn = modalCallback;
+        hideModal();
+        if (fn) fn();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.reviewFilter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderReviewList();
+        });
+      });
+
+      els.btnCopySummary.addEventListener('click', () => {
+        const ta = document.createElement('textarea');
+        ta.value = lastSummaryText;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Score summary copied to clipboard!');
+        } catch (err) {
+          showToast('Unable to copy automatically.');
+        }
+        document.body.removeChild(ta);
+      });
+
+      els.btnPrint.addEventListener('click', () => window.print());
+      els.btnRetake.addEventListener('click', () => startNewExam(state.mode));
+      els.btnHome.addEventListener('click', () => {
+        clearInterval(timerId);
+        els.viewResults.classList.add('hidden');
+        els.viewExam.classList.add('hidden');
+        els.topbarControls.classList.add('hidden');
+        els.viewLanding.classList.remove('hidden');
+        checkSavedSessionOnLanding();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (els.viewExam.classList.contains('hidden') || !els.modalOverlay.classList.contains('hidden')) return;
+        const k = e.key.toLowerCase();
+        if (k === 'arrowleft' && state.currentIndex > 0) {
+          state.currentIndex--;
+          saveSession();
+          renderQuestion();
+          renderNavigator();
+        } else if (k === 'arrowright') {
+          if (state.currentIndex < QUESTIONS.length - 1) {
+            state.currentIndex++;
+            saveSession();
+            renderQuestion();
+            renderNavigator();
+          }
+        } else {
+          const q = QUESTIONS[state.currentIndex];
+          const numIdx = ['1', '2', '3', '4', '5'].indexOf(k);
+          const letIdx = ['a', 'b', 'c', 'd', 'e'].indexOf(k);
+          const chosen = numIdx !== -1 ? numIdx : letIdx;
+          if (chosen !== -1 && chosen < q.options.length) {
+            handleSelectOption(chosen);
+          }
+        }
+      });
+
+      // Initialize Landing Screen
+      checkSavedSessionOnLanding();
+    })();
+  </script>
+</body>
+</html>
